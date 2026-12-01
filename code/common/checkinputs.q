@@ -49,8 +49,7 @@ checkrepeatparams:{[dict]
 // loop thorugh input parameters to execute parameter specific checks
 checkeachparam:{[dict;isrequired]
     config:select from .checkinputs.checkinputsconfig where parameter in key dict,required=isrequired;
-    // over the row indices rather than over the table itself, which not every q implementation can iterate
-    :{[c;d;i] checkparam[d;c i]}[config]/[dict;til count config];
+    :checkparam/[dict;config];
   };
 
 // extract parameter specific function from config to check the input
