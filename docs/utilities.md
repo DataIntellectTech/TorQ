@@ -147,6 +147,13 @@ Both mode 0 and mode 1 have the potential for causing the timer to back
 up if the finish time T2 is after the next schedule time. See
 .api.p“.timer.\*”for more details.
 
+A repeating timer runs between a start time and an end time. If the
+start time is in the past, the first run is the next scheduled time after
+now; if it is in the future, the first run is the start time. If that
+first run time is after the end time (for example, the end time has
+already passed), the timer is added to the table as inactive, a warning
+is logged, and it never runs.
+
 <a name="async"></a>
 
 async.q
@@ -1436,11 +1443,11 @@ API Table
 |.servers.startup|function|.servers|initialise all the connections.  Must processes should call this during initialisation|[]|null|
 |.servers.refreshattributes|function|.servers|refresh the attributes registered with the discovery service.  Should be called whenever they change e.g. end of day for an HDB|[]|null|
 |.servers.SERVERS|table|.servers|table containing server handles and session values|||
-|.timer.repeat|function|.timer|Add a repeating timer with default next schedule|[timestamp: start time; timestamp: end time; timespan: period; mixedlist: (function and argument list); string: description string]|null|
+|.timer.repeat|function|.timer|Add a repeating timer with default next schedule. If the first run time is after the end time, the timer is added as inactive and a warning is logged|[timestamp: start time; timestamp: end time; timespan: period; mixedlist: (function and argument list); string: description string]|null|
 |.timer.once|function|.timer|Add a one-off timer to fire at a specific time|[timestamp: execute time; mixedlist: (function and argument list); string: description string]|null|
 |.timer.remove|function|.timer|Delete a row from the timer schedule|[int: timer id to delete]|null|
 |.timer.removefunc|function|.timer|Delete a specific function from the timer schedule|[mixedlist: (function and argument list)]|null|
-|.timer.rep|function|.timer|Add a repeating timer - more flexibility than .timer.repeat|[timestamp: execute time; mixedlist: (function and argument list); short: scheduling algorithm for next timer; string: description string; boolean: whether to check if this new function is already present on the schedule]|null|
+|.timer.rep|function|.timer|Add a repeating timer - more flexibility than .timer.repeat. If the first run time is after the end time, the timer is added as inactive and a warning is logged|[timestamp: start time; timestamp: end time; timespan: period; mixedlist: (function and argument list); short: scheduling algorithm for next timer; string: description string; boolean: whether to check if this new function is already present on the schedule]|null|
 |.timer.one|function|.timer|Add a one-off timer to fire at a specific time - more flexibility than .timer.once|[timestamp: execute time; mixedlist: (function and argument list); string: description string; boolean: whether to check if this new function is already present on the schedule]|null|
 |.timer.timer|table|.timer|The table containing the timer information|||
 |.cache.execute|function|.cache|Check the cache for a valid result set, return the results if found, execute the function, cache it and return if not|[mixed: function or string to execute;timespan: maximum allowable age of cache item if found in cache]|mixed: result of function|
