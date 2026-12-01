@@ -204,7 +204,9 @@ notpconnected:{[]
 
 /-resets timeout to 0 before EOD writedown
 timeoutreset:{.rdb.timeout:system"T";system"T 0"};
-restoretimeout:{system["T ", string .rdb.timeout]};
+/-(only where timeoutreset has run: an end of day which the timer above did not prepare, such as one forced on the
+/-tickerplant, leaves the timeout as it is, and without the check the end of day stopped here on an undefined variable)
+restoretimeout:{if[`timeout in key `.rdb;system["T ", string .rdb.timeout]]};
 \d .
 
 /- make sure that the process will make a connection to each of the gateways and hdb types

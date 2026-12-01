@@ -21,6 +21,8 @@ ${TORQHOME}/torq.sh summary -csv ${testpath}/process.csv
 	-procfile ${testpath}/process.csv -quiet
 
 ${TORQHOME}/torq.sh stop all -csv ${testpath}/process.csv
+#wait until they have stopped (10 seconds at most): torq.sh start skips a process that is still running
+for i in $(seq 50); do ${TORQHOME}/torq.sh summary -csv ${testpath}/process.csv | grep -q " up " || break; sleep 0.2; done
 
 # Do the tests
 #start procs
