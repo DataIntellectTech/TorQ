@@ -30,12 +30,14 @@ bglaunch:{[params]
         .lg.e[`launchprocess;"Process name and type must be provided"];
         :()];
 
-    /set default values and string the result (not with .Q.def, which is meant for .Q.opt's lists of strings: given plain
-    /strings it casts each value to its default's type and makes symbols of keys with no default, for string to undo)
+    /set default values and string the result: a value can be a string, a list of strings as .Q.opt gives them, or an
+    /atom (not with .Q.def, which not every q implementation applies to plain strings as kdb+ does)
     pass_arg:first `$.Q.opt[.z.X]`U;
     if[2>count pass_arg;pass_arg:`$getenv[`KDBAPPCONFIG],"/passwords/accesslist.txt"];
-    deflt:`procname`proctype`U`localtime`p`qcmd!(`;`;pass_arg;first string .proc.localtime;`$"0W";"q");
-    params:{$[10h=type x;x;-10h=type x;enlist x;string x]} each deflt,params;
+    /(no default for qcmd: without one, launchprocess.sh starts the process with $QCMD, the command torq.sh used for
+    /this process's stack, so with the same q and the same flags)
+    deflt:`procname`proctype`U`localtime`p!(`;`;pass_arg;first string .proc.localtime;`$"0W");
+    params:{$[10h=type x;x;-10h=type x;enlist x;0h=type x;raze .z.s each x;string x]} each deflt,params;
     
     /format the params dictionary as a series of command line args
     f_args:{"-",string[x]," ",y}'[key params;value params];
