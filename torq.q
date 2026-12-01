@@ -6,9 +6,6 @@ loaded:1b
 // Initialised flag - used to check if the process is still initialisation
 initialised:0b
 
-// the q engine and what it can do (code/common/engine.q): .proc.engine, .proc.enginename, .proc.capabilities
-system"l ",$[count getenv`KDBCODE;getenv`KDBCODE;(-6_string .z.f),"code"],"/common/engine.q"
-
 // function to add functions to initialisation list
 initlist:()
 initexecuted:()
@@ -272,8 +269,6 @@ banner:{
  if[count customtext:.proc.getapplication[];-1 format each customtext;-1 blank]; // prints custom text from file
  -1 full;}
 
-banner[]
-
 // Error functions to check the process is in the correct state when being started
 \d .err
 
@@ -354,6 +349,11 @@ if[`envfile in key params;
 	@[system; "l ",envfile; {[f;e] .lg.e[`init; "failed to load environment variable file ",f," - ",e]}]
  	];
 settorqenv'[`KDBCODE`KDBCONFIG`KDBLOG`KDBLIB`KDBHTML;("code";"config";"logs";"lib";"html")];
+
+// the q engine and what it can do: .proc.engine, .proc.enginename, .proc.capabilities (loaded once KDBCODE is set, and
+// before the banner, the dependency check and the code that use them)
+system"l ",getenv[`KDBCODE],"/common/engine.q"
+.lg.banner[]
 
 // Check the environment is set up correctly
 .err.env[envvars]
@@ -510,13 +510,13 @@ if[not any `debug`noredirect in key params; rolllogauto[]];
 
 // utilities to load individual files / paths, and also a complete directory
 // this should then be enough to bootstrap
-loadedf:0#`
+loadedf:enlist enlist""
 loadf0:{[reload;x]
-  if[not[reload]&(`$x) in loadedf;.lg.o[`fileload;"already loaded ",x];:()];
+  if[not[reload]&x in loadedf;.lg.o[`fileload;"already loaded ",x];:()];
   .lg.o[`fileload;"loading ",x];
   $[`debug in key params;system"l ",x;@[system;"l ",x;{.lg.e[`fileload;"failed to load ",x," : ",y]}[x]]];
   // if we got this far, file is loaded
-  .proc.loadedf,:`$x;
+  loadedf,:enlist x;
   .lg.o[`fileload;"successfully loaded ",x]
  }
 loadf:loadf0[0b]   /load a file if it hasn't been loaded

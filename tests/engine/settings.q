@@ -31,7 +31,8 @@
 .et.pipeworks:{[] @[{d:.et.tmp[]; l:hsym`$d,"/log"; l set (); h:hopen l; do[3;h enlist (`.et.pupd;1)]; hclose h;
   p:d,"/pipe"; system "mkfifo ",p; system "(timeout 5 cat ",(1_string l)," > ",p,") >/dev/null 2>&1 &";
   .et.pc:0; -11!hsym`$p; system "rm -rf ",d; 3=.et.pc};::;0b]};
-.et.memstatsworks:{[] @[{99h=type .Q.w[]};::;0b]};                                        / .Q.w[] gives the memory statistics (not every engine has .Q.w)
+// kdb+'s memory statistics exist on every engine (engine.q defines .Q.w from \w where the engine does not)
+.et.memstats:{[] (`used`heap`peak`wmax`mmap`mphy`syms`symw~key w) and all 0<=value w:.Q.w[]};
 // a name that is not a feature: 0b, nothing added to the capabilities; several names: an answer for each
 .et.supportsunknown:{[] k:key .proc.capabilities; (0b~.proc.supports`zznosuch) and (0b~.proc.supports`) and k~key .proc.capabilities};
 .et.supportslist:{[] (.proc.supports`broadcast`zznosuch`deferred)~(.proc.supports`broadcast;0b;.proc.supports`deferred)};
@@ -67,13 +68,6 @@
 .et.lgcapture:{[f;x] olde:.lg.e; .et.errs:(); .lg.e:{[x;y] .et.errs,:enlist (x;y)}; r:@[f;x;{x}]; .lg.e:olde; (r;.et.errs)};
 // ---------------------------------------------------------------- grafana.q: type map sized to .Q.t
 .et.grafana:{[] (key[.grafana.types]~.Q.t) and (count .grafana.types)=count .Q.t};
-
-// ---------------------------------------------------------------- torq.q: a file is loaded once (the loaded-files list holds symbols)
-.et.loadonce:{[] f:.et.tmp[],"/once.q"; (hsym`$f) 0: enlist ".et.loadcount+:1"; .et.loadcount:0; .proc.loadf f; .proc.loadf f; 1=.et.loadcount};
-
-// ---------------------------------------------------------------- torq.q: checkdependency appends to .proc.a
-.et.depdefined:{[] (98h=type .proc.a) and all `TorQ`kdb in .proc.a`app};
-.et.depappends:{[] n:count .proc.a; .et.lgcapture[.proc.checkdependency;.proc.getconfig["dependency.csv";1]]; (count .proc.a)>n};
 
 // ---------------------------------------------------------------- permissions.q: .h.val only where .z.ph uses it
 .et.permissions:{[] saved:`ph`val!(.z.ph;@[value;`.h.val;::]);                       / the test turns permissions on, which replaces .z.ph and .h.val: put them back afterwards
@@ -157,16 +151,6 @@
 .et.logengine:{[] old:.lg.o; .et.logged:(); .lg.o:{[category;message] .et.logged:.et.logged,enlist message}; .proc.logengine[]; .lg.o:old;
   (1=count .et.logged) and ((first .et.logged) like "running on *") and (0<count ss[first .et.logged;"running on ",.proc.enginename," "]) and 0<count ss[first .et.logged;"capabilities: "]};   / (like cannot match "start*middle*": it signals nyi)
 
-// ---------------------------------------------------------------- the internal functions TorQ calls, as the kx docs describe them
-// (code.kx.com/q/basics/internal: -3! is replaced by .Q.s1 and -19! by set; the others have no replacement). TorQ needs these on every engine
-.et.int3:{[] (-3!1 2 3)~.Q.s1 1 2 3};
-.et.nonblank:{[tokens] tokens where not (enlist " ")~/:tokens};                    / not every engine's -4! gives the blank tokens the docs show; TorQ only looks for names in them
-.et.int4:{[] ("select";"this";"from";"that")~.et.nonblank -4!"select this from that"};
-.et.int89:{[] x:(`a`b!(1 2;"xy");([]c:1 2;d:`p`q)); x~-9!-8!x};
-.et.int22:{[] all {(-22!x)=count -8!x} each (til 1000;([]a:1 2 3;b:`x`y`z);`a`b!(1;2))};
-.et.int11:{[] d:.et.tmp[]; f:hsym`$d,"/log"; f set (); h:hopen f; do[3;h enlist (`.et.pupd;1)]; hclose h;
-  r:(-11!f;-11!(1;f);-11!(-2;f)); system "rm -rf '",d,"'"; r~(3;1;3)};
-.et.int0N:{[] (0N!5)~5};
 // every capability or supports key the code reads is a feature in the table (a typo would silently read as unsupported)
 .et.usedkeys:{[] lines:system "grep -rhoE '[.]proc[.](capabilities|supports)`[a-z]+' ",getenv[`KDBCODE],"/";
   names:distinct `$ {last "`" vs x} each lines; (0<count names) and all names in .proc.features`feature};

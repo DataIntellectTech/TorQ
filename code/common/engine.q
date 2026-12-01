@@ -1,8 +1,8 @@
 \d .proc
 // engine.q - which q engine TorQ is running on, and what that engine can do
 // TorQ recognises kdb+ (and KDB-X), and other q engines; any unrecognised q engine goes under "other". torq.q loads
-// this file first, so the engine is known before anything else; it is loaded again with the rest of code/common, where
-// init finds the capabilities already set and does nothing.
+// this file as soon as KDBCODE is set, before the dependency check; it is loaded again with the rest of code/common,
+// where init finds the capabilities already set and does nothing.
 // The engine can be given on start-up with -engine or the KDBENGINE environment variable; otherwise it is detected, once.
 
 // set everything up, in order: the engine, its name and version, then the capabilities dict.
@@ -82,9 +82,6 @@ probeunixsockets:{[found]
 
 probereval:{[found] 2~reval(value;"1+1")}
 
-// .Q.w[], the memory statistics (not every engine has .Q.w)
-probememstats:{[found] 99h=type .Q.w[]}
-
 // does .z.ph evaluate "?expr" requests through .h.val? (an engine can have .h.val without .z.ph calling it, so existence is not enough)
 // the second argument is the HTTP header dictionary q passes to .z.ph; it must hold Accept-Encoding. .h.val is put back afterwards
 probehval:{[found]
@@ -140,8 +137,7 @@ features:flip `feature`kdbK`kdbdate`atstart`probe!flip (
   (`unixsockets; 3.4;   0Nd;         1b;      `probeunixsockets);   / unix domain sockets                        trackservers.q
   (`reval;       3.3;   0Nd;         1b;      `probereval);         / reval, to block writes                     writeaccess.q
   (`hval;        3.5;   2019.11.13;  1b;      `probehval);          / .z.ph evaluates requests with .h.val       permissions.q
-  (`pipereplay;  4.0;   0Nd;         0b;      `probepipereplay);     / -11! replay from a named pipe             tickerlogreplay.q
-  (`memstats;    2.0;   0Nd;         1b;      `probememstats))      / .Q.w[] memory statistics                   dbwriteutils.q, monitoringchecks.q, memoryusage.q
+  (`pipereplay;  4.0;   0Nd;         0b;      `probepipereplay))    / -11! replay from a named pipe             tickerlogreplay.q
 
 // run f with a scratch directory, which is removed afterwards (q creates it when the first file is written)
 withscratch:{[f]
@@ -189,5 +185,7 @@ init[];
 
 \d .
 
-// kdb+'s alphabet constants, on an engine which does not define them (an engine can have .Q.n and .Q.an without .Q.A or .Q.a)
+// kdb+'s alphabet constants and memory statistics, on an engine which does not define them (an engine can have .Q.n and
+// .Q.an without .Q.A or .Q.a, and \w without .Q.w)
 if[not `A in key `.Q; .Q.A:"ABCDEFGHIJKLMNOPQRSTUVWXYZ"; .Q.a:lower .Q.A];
+if[not `w in key `.Q; .Q.w:{`used`heap`peak`wmax`mmap`mphy`syms`symw!(system"w"),system"w 0"}];
