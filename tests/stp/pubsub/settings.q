@@ -3,7 +3,7 @@
 .servers.USERPASS:`admin:admin;
 
 // Path to table schemas
-schemapath:getenv[`TORQHOME],"/database.q";
+schemapath:getenv[`TORQAPPHOME],"/database.q";
 
 // Keyed sub table
 ksubtab:1!enlist `tabname`filters`columns!(`trade;"sym in `GOOG`AMZN,price>80";"time,sym,price");
