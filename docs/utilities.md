@@ -1330,10 +1330,14 @@ given default values.
 |      U         | The password file used for the parent launching process, if none exists ${KDBAPPCONFIG}/passwords/accesslist.txt is used  |
 |  localtime     |                                 The .proc.localtime value of the parent launching process                                 |
 |      p         |                                             0W - a random port will be chosen                                             |
-|     qcmd       |                                                          q                                                                |
+|     qcmd       |                           $QCMD, the command the stack was started with (q where it is not set)                           |
 
 The .sys.bgkill function is passed a single argument: the `` `procname`` of the process to
-be terminated, as a string.
+be terminated, as a string or a symbol.
+
+Both functions look only at this user's processes in their own stack (the `-stackid` that
+torq.sh and .sys.bglaunch pass), so that two stacks run by the same user can use the same
+process names.
 
 If the default value of "0W" is used for the port, a random port will be chosen
 on which to launch the process. In this case the process will neeed to register
