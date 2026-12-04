@@ -18,12 +18,6 @@ adjtime:{[p]
      };
 
 // function to get time (in UTC) of next roll after UTC timestamp, p
-// getroll:{[p]
-//      z:rolltimeoffset-adjtime[p];                           // convert rolltimeoffset from rolltimezone to UTC
-//      z:`timespan$(mod) . "j"$z, 1D;                         // force time adjust to be between 0D and 1D
-//      ("d"$p) + $[z <= p;z+1D;z]                             // if past time already today, make it tomorrow
-//      };
-// function to get time (in UTC) of next roll after UTC timestamp, p
 getroll:{[p]
      rolltod:`timespan$(mod) . "j"$rolltimeoffset,1D;   // roll time of day, in rolltimezone
      localp:.tz.lg[rolltimezone;p];                      // p in rolltimezone
