@@ -16,6 +16,7 @@ ${TORQHOME}/torq.sh start discovery1 stptest1 sctptest1 rdb1 -csv ${testpath}/pr
   -load ${KDBTESTS}/helperfunctions.q ${testpath}/settings.q \
   -results ${KDBTESTS}/stp/results/ \
   -procfile ${testpath}/process.csv \
+  -debug \
   -runtime $run \
   $debug $stop $quiet
 
