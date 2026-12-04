@@ -106,6 +106,10 @@ kdb+ process and subscribe for updates. Subscriptions are done using
 
     .html.wssub[`tablename]
 
+The subscription name does not have to be a table. It can be any name passed
+to .html.init, for example the monitor's `lmchart`, which publishes the
+output of a function.
+
 Publications from the kdb+ side are done with
 
     .html.pub[`tablename;tabledata]
