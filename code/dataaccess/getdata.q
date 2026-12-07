@@ -41,8 +41,8 @@ getdata:{[inputparams]
 // order the query after it's fetched
   if[not 0~count (queryparams`ordering);
     table:f[table;;queryparams`ordering]/[1;last til count (queryparams`ordering)]];         
-// rename the columns  
-  result:queryparams[`renamecolumn] xcol table; 
+// rename the columns, where there are any to rename (not every q implementation takes an empty dictionary in xcol)
+  result:$[count queryparams`renamecolumn;queryparams[`renamecolumn] xcol table;table];
 // apply post-processing function if called in process or query to single process called from gateway
     if[(10b~in[`postprocessing`procs;key inputparams])or((1b~`postprocessing in key inputparams)and(1~count inputparams `procs));
         result:.eqp.processpostback[result;inputparams`postprocessing]];

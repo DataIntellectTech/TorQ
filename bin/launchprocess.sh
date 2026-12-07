@@ -25,11 +25,13 @@ while [ $# -gt 0 ]; do
 done
 
 #define the startline
-sline="$qcmd_arg ${TORQHOME}/torq.q -stackid ${KDBBASEPORT} -proctype $proctype -procname $procname -U $U_arg -localtime $localtime_arg -p $p_arg $extra_arg_arr"
+sline="${qcmd_arg:-${QCMD:-q}} ${TORQHOME}/torq.q -stackid ${KDBBASEPORT} -proctype $proctype -procname $procname -U $U_arg -localtime $localtime_arg -p $p_arg $extra_arg_arr"
 
 #fn to check if a process is running, returns a non-zero search result for success, returns null for failure
+#(found by its torq.q command line and stack id, as torq.sh finds it: it does not matter what the q binary is called,
+#and another stack of the same user can use the same process names)
 findproc()  {
-    pgrep -lf "$1" -u "$USER" | grep -ow "$qcmd_arg"
+    pgrep -u "$(id -u)" -f "torq\.q .*-stackid ${KDBBASEPORT} .*-procname $1( |$)"
 }
 
 #check process isn't already running before attempting to start it

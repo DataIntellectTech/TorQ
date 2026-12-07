@@ -37,7 +37,15 @@ check:{[fp;dupcheck]
 // add a repeatingtimer
 rep:{[start;end;period;funcparam;nextsch;descrip;dupcheck]
 	if[not nextsch in `short$til 3; '"nextsch mode can only be one of ",-3!`short$til 3];
-	`.timer.timer upsert (getID[];cp;start;0Wp^end;period;check[funcparam;dupcheck];0Np;$[start<cp;period*ceiling(cp-start)%period;0D]+start:(cp:.proc.cp[])^start;1b;nextsch;descrip);}
+	cp:.proc.cp[];
+	start:cp^start;
+	end:0Wp^end;
+	nextrun:start+$[start<cp;period*ceiling(cp-start)%period;0D];
+	funcparam:check[funcparam;dupcheck];
+	active:nextrun<=end;
+	i:getID[];
+	if[not active;.lg.w[`timer;"timer ID ",string[i]," (",(-3!descrip),") added as inactive as its first run time ",string[nextrun]," is after its end time ",string end]];
+	`.timer.timer upsert (i;cp;start;end;period;funcparam;0Np;nextrun;active;nextsch;descrip);}
 
 // add a one off timer
 one:{[runtime;funcparam;descrip;dupcheck]
