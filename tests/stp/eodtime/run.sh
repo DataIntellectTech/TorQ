@@ -14,5 +14,4 @@ testpath=${KDBTESTS}/stp/eodtime
   -testresults ${KDBTESTS}/stp/results/ \
   -procfile ${testpath}/process.csv \
   -runtime $run \
-  -debug \
   $debug $stop $write $quiet

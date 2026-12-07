@@ -19,17 +19,17 @@ adjtime:{[p]
 
 // function to get time (in UTC) of next roll after UTC timestamp, p
 getroll:{[p]
-     rolltod:`timespan$(mod) . "j"$rolltimeoffset,1D;   // roll time of day, in rolltimezone
-     localp:.tz.lg[rolltimezone;p];                      // p in rolltimezone
-     localroll:("d"$localp)+rolltod;                     // today's roll, local
-     localroll:$[localroll<=localp;localroll+1D;localroll];   // if already passed, use tomorrow
-     .tz.gl[rolltimezone;localroll]                      // local to UTC, using the offset at the roll time
+     rolltod:`timespan$(mod) . `long$rolltimeoffset,1D;     // roll time of day, in rolltimezone
+     localp:.tz.lg[rolltimezone;p];                         // p in rolltimezone
+     localroll:rolltod+`date$localp;                        // today's roll, local
+     localroll:$[localroll<=localp;localroll+1D;localroll]; // if already passed, use tomorrow
+     .tz.gl[rolltimezone;localroll]                         // local to UTC, using the offset at the roll time
      };
 
 // function to determine the date (in rolltimezone) from UTC timestamp, p
 getday:{[p]
-     p:.tz.lg[rolltimezone;p];                                          // convert date from UTC to rolltimezone
-     "d"$p-rolltimeoffset                                   // adjust day according to rolltimeoffset
+     p:.tz.lg[rolltimezone;p];                              // convert date from UTC to rolltimezone
+     `date$p-rolltimeoffset                                 // adjust day according to rolltimeoffset
      };
 
 d:getday[.z.p];                                             // get current date when loading process, store in d
