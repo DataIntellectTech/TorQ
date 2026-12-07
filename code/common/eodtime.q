@@ -28,7 +28,7 @@ getroll:{[p]
 
 // function to determine the date (in rolltimezone) from UTC timestamp, p
 getday:{[p]
-     p+:adjtime[p];                                         // convert date from UTC to rolltimezone
+     p:.tz.lg[rolltimezone;p];                                          // convert date from UTC to rolltimezone
      "d"$p-rolltimeoffset                                   // adjust day according to rolltimeoffset
      };
 
