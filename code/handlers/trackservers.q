@@ -138,7 +138,11 @@ getdetails:{(.z.f;.z.h;system"p";@[value;`.proc.procname;`];@[value;`.proc.proct
 / add session behind a handle
 addhw:{[hpuP;W]
     // Get the information around a process
-    info:`f`h`port`procname`proctype`attributes!(@[W;(`.servers.getdetails;`);(`;`;0Ni;`;`;()!())]);
+    info:@[W;(`.servers.getdetails;`);()];
+    // A process started without TorQ's handlers (every tickerlogreplay process, by default) has no .servers.getdetails,
+    // so ask it for each detail by name: torq.q sets .proc.procname, .proc.proctype and .proc.getattributes either way
+    if[6<>count info;info:(@[W;;`]each`.z.f`.z.h),@[W;(`.q.system;"p");0Ni],(@[W;;`]each`.proc.procname`.proc.proctype),enlist{$[99h=type x;x;()!()]}@[W;(`.proc.getattributes;`);()!()]];
+    info:`f`h`port`procname`proctype`attributes!info;
     if[0Ni~info`port;'"remote call failed on handle ",string W];
     if[null name:info`procname;name:`$last("/"vs string info`f)except enlist""];
     if[0=count name;name:`default];
