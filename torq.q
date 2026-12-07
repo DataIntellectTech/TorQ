@@ -143,6 +143,9 @@ checkdependency:{[path]
         dict:exec version by app from a;
         /- update table to contain string dependencies
         t:update vs[";";]each string dependency from (select from a where dependency<>`);
+        /- a "kdb x.y" requirement can only be judged on kdb+: on another engine .z.K is that engine's own version
+        /- number, and what the engine can do is in .proc.capabilities
+        if[not .proc.engine=`kdb;t:update {x where not x like "kdb *"}each dependency from t];
         /-check each dependency within t
         {[t;dict] runchk[dict;t;]'[t[`dependency]]}[;dict]'[t]]}
 
@@ -262,11 +265,9 @@ banner:{
  -1 format"w :     www.dataintellect.com";
  -1 format"e : torqsupport@dataintellect.com";
  -1 blank; 
- -1 format"Running on ","kdb+ ",(string .z.K)," ",string .z.k;
+ -1 format"Running on ",.proc.enginename," ",.proc.engineversion;
  if[count customtext:.proc.getapplication[];-1 format each customtext;-1 blank]; // prints custom text from file
  -1 full;}
-
-banner[]
 
 // Error functions to check the process is in the correct state when being started
 \d .err
@@ -348,6 +349,11 @@ if[`envfile in key params;
 	@[system; "l ",envfile; {[f;e] .lg.e[`init; "failed to load environment variable file ",f," - ",e]}]
  	];
 settorqenv'[`KDBCODE`KDBCONFIG`KDBLOG`KDBLIB`KDBHTML;("code";"config";"logs";"lib";"html")];
+
+// the q engine and what it can do: .proc.engine, .proc.enginename, .proc.capabilities (loaded once KDBCODE is set, and
+// before the banner, the dependency check and the code that use them)
+system"l ",getenv[`KDBCODE],"/common/engine.q"
+.lg.banner[]
 
 // Check the environment is set up correctly
 .err.env[envvars]
@@ -498,6 +504,9 @@ rolllogauto:{[]
 
 // Create log files as long as they haven't been switched off 
 if[not any `debug`noredirect in key params; rolllogauto[]];
+
+// the engine and what it can do, in the log (after the redirect above, so it goes in the out log)
+.proc.logengine[]
 
 // utilities to load individual files / paths, and also a complete directory
 // this should then be enough to bootstrap

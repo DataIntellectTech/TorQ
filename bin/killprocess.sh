@@ -10,8 +10,10 @@
 procname=$1
 
 #fn to check if a process is running, returns a non-zero search result for success, returns null for failure
+#(found by its torq.q command line and stack id, as torq.sh finds it: it does not matter what the q binary is called,
+#and another stack of the same user can use the same process names)
 findproc()  {
-    pgrep -lf "$1" -u "$USER" | grep -ow "q"
+    pgrep -u "$(id -u)" -f "torq\.q .*-stackid ${KDBBASEPORT} .*-procname $1( |$)"
 }
 
 #make sure process is running before attempting to kill it
@@ -19,12 +21,13 @@ if [[ -z $(findproc "$procname") ]]; then
     exit 2
 else
     #search for PID based on process name
-    pr_id=$( ps -ef -u $USER | grep "$procname" | awk -v procname="$procname" '{if ($15 == procname)  print $2 }' )
+    pr_id=$(findproc "$procname")
     echo $procname
     echo $pr_id
     #only if this search returns a result do we kill the process
     if [[ $pr_id ]]; then
-        kill "$pr_id"
+        #(unquoted: a process run under a wrapper that stays its parent, such as rlwrap, is found with its wrapper)
+        kill $pr_id
 
         #check that process has been killed
         temp_exit=$?

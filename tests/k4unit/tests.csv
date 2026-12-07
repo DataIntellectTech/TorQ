@@ -1,2 +1,7 @@
 action,ms,bytes,lang,code,repeat,minver,comment
 true,0,0,q,"(""a,b"")~"",""sv 1#'""ab""",,,test quote escaping
+true,0,0,q,1b,1,,"valid: passes, (ok=1 and valid = 1)"
+true,0,0,q,0b,1,,"ok=0 as its not true, valid=1 as the code is executable"
+true,0,0,q,2+`two,1,,"genuinely errors (ok and valid = 0)"
+true,0,0,q,1=2,1,,"ok=0 as its not true, valid=1 as the code is executable"
+fail,0,0,q,2+`two,1,,"genuinely errors which is what is expected so it still passes"

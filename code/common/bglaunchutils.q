@@ -6,7 +6,8 @@ syscomm:{[params;cmd]
     /params is (i) a dictionary if syscomm has been called by launch, and (ii) a string if it has been called by killproc
     /cmd is the command to be executed, as a string
     
-    prevexitcode:first "I"$system cmd,"; echo $?"; 
+    /the exit code is the last line of the output: killprocess.sh prints the process name and pid before it exits
+    prevexitcode:last "I"$system cmd,"; echo $?";
     id:$[lok:99h=type params;`launchprocess;`killprocess];
     pname:$[lok;params[`procname];params];
     $[0=prevexitcode;
@@ -29,11 +30,14 @@ bglaunch:{[params]
         .lg.e[`launchprocess;"Process name and type must be provided"];
         :()];
 
-    /set default values with .Q.def and string the result:
+    /set default values and string the result: a value can be a string, a list of strings as .Q.opt gives them, or an
+    /atom (not with .Q.def, which not every q implementation applies to plain strings as kdb+ does)
     pass_arg:first `$.Q.opt[.z.X]`U;
     if[2>count pass_arg;pass_arg:`$getenv[`KDBAPPCONFIG],"/passwords/accesslist.txt"];
-    deflt:`procname`proctype`U`localtime`p`qcmd!(`;`;pass_arg;first string .proc.localtime;`$"0W";"q");
-    params:string each .Q.def[deflt] params;
+    /(no default for qcmd: without one, launchprocess.sh starts the process with $QCMD, the command torq.sh used for
+    /this process's stack, so with the same q and the same flags)
+    deflt:`procname`proctype`U`localtime`p!(`;`;pass_arg;first string .proc.localtime;`$"0W");
+    params:{$[10h=type x;x;-10h=type x;enlist x;0h=type x;raze .z.s each x;string x]} each deflt,params;
     
     /format the params dictionary as a series of command line args
     f_args:{"-",string[x]," ",y}'[key params;value params];
@@ -41,6 +45,8 @@ bglaunch:{[params]
     syscomm[params;] sline}
 
 /this function calls killprocess.sh from within a TorQ process, 
-/takes a single parameter, a string procname
-bgkill:{[procname] syscomm[procname;] "bash ",getenv[`TORQHOME],"/bin/killprocess.sh ",procname}
+/takes a single parameter, the process name as a string or a symbol
+bgkill:{[procname]
+    if[-11h=type procname;procname:string procname];
+    syscomm[procname;] "bash ",getenv[`TORQHOME],"/bin/killprocess.sh ",procname}
 
