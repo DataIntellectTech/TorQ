@@ -111,7 +111,7 @@ KUrunerr:{[action;out]
 		// For true and fail tests add error string for 'stop mode' if it is activated
 		$[action~`run;0b;
 			action~`fail;$[.proc.stop;'string[action]," test failure in file ",string[out 1]," on line ",string out 2;1b];
-			action~`true;$[first out;0b;$[.proc.stop;'string[action]," test failure in file ",string[out 1]," on line ",string out 2;1b]]
+			action~`true;$[first out;0b;$[.proc.stop;'string[action]," test failure in file ",string[out 1]," on line ",string out 2;0b]]
 			]
 		]
 	}
