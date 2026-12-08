@@ -7,6 +7,16 @@ source $KDBTESTS/flagparse.sh
 #path to test directory
 testpath=${KDBTESTS}/schemas
 
+# One temp root inside schemas/, exported so every torq.sh child process sees the same paths
+export TESTTMP=$(mktemp -d "${testpath}/tmp_XXXXXX")
+export TESTHDB="${TESTTMP}/hdb"
+export TESTTPLOG="${TESTTMP}/tplogs"
+mkdir -p "$TESTHDB" "$TESTTPLOG"
+
+export BASE_SETENV="$SETENV"
+export SETENV="${testpath}/setenv_test.sh"
+source "$SETENV"
+
 #start procs
 ${TORQHOME}/torq.sh start discovery1 rdb1 stp1 hdb1 wdb1 -csv ${testpath}/process.csv
 ${TORQHOME}/torq.sh summary -csv ${testpath}/process.csv
@@ -32,3 +42,5 @@ ${TORQHOME}/torq.sh start discovery1 rdb1 stp1 hdb1 wdb1 -csv ${testpath}/proces
 
 #Shut down procs
 ${TORQHOME}/torq.sh stop all -csv ${testpath}/process.csv
+echo cleaning up test hdb;
+rm -rf "$TESTTMP";
