@@ -1,0 +1,23 @@
+action,ms,bytes,lang,code,repeat,minver,comment
+before,0,0,q,update active:0b from `.timer.timer,1,,Switch off the process's own timers so only the test timers can run
+before,0,0,q,.tst.runs:0#`,1,,Each test job adds its name here when it runs
+before,0,0,q,".tst.job:{.tst.runs,:x}",1,,Test job - records that it ran
+before,0,0,q,".tst.fp:{(`.tst.job;x)}",1,,Build the funcparam for a named test job
+before,0,0,q,.tst.row:{first 0!select from .timer.timer where id=.timer.id},1,,Return the row of the most recently added timer
+run,0,0,q,".timer.rep[.proc.cp[]-0D04;.proc.cp[]-0D02;0D00:00:05;.tst.fp`past;2h;""past window"";0b]",1,,Add a timer whose window has already closed
+true,0,0,q,not .tst.row[]`active,1,,Timer added after its window closed is inactive
+run,0,0,q,".timer.rep[.proc.cp[]-0D01;.proc.cp[]+0D01;0D00:00:05;.tst.fp`open;2h;""open window"";0b]",1,,Add a timer whose window is open now
+true,0,0,q,.tst.row[]`active,1,,Timer with an open window is active
+run,0,0,q,".timer.rep[.proc.cp[]+1D;.proc.cp[]+1D01;0D00:00:05;.tst.fp`future;2h;""future window"";0b]",1,,Add a timer whose window starts tomorrow
+true,0,0,q,.tst.row[]`active,1,,Timer with a future window is active
+true,0,0,q,{x[`nextrun]=x`periodstart}.tst.row[],1,,Timer with a future window first runs at its start time
+run,0,0,q,".timer.rep[.proc.cp[];0Np;0D00:00:05;.tst.fp`noend;2h;""no end"";0b]",1,,Add a timer with no end time
+true,0,0,q,.tst.row[]`active,1,,Timer with no end time is active
+true,0,0,q,0Wp=.tst.row[]`periodend,1,,Timer with no end time gets an end time of 0Wp
+run,0,0,q,".timer.rep[.proc.cp[]+0D02;.proc.cp[]+0D01;0D00:00:05;.tst.fp`backwards;2h;""start after end"";0b]",1,,Add a timer whose start is after its end
+true,0,0,q,not .tst.row[]`active,1,,Timer whose start is after its end is inactive
+run,0,0,q,".timer.repeat[.proc.cp[]-0D04;.proc.cp[]-0D02;0D00:00:05;.tst.fp`repeatpast;""repeat past window""]",1,,Add a timer whose window has closed with .timer.repeat
+true,0,0,q,not .tst.row[]`active,1,,.timer.repeat timer added after its window closed is inactive
+run,0,0,q,.timer.run .proc.cp[]+2D,1,,Run every timer that is due up to 2 days from now
+true,0,0,q,not any `past`backwards`repeatpast in .tst.runs,1,,Timers added as inactive never run
+true,0,0,q,all `open`future`noend in .tst.runs,1,,Active timers still run

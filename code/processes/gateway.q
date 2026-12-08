@@ -386,7 +386,7 @@ asyncexecjpts:{[query;servertype;joinfunction;postback;timeout;sync]
   ];
  query:({[u;q]$[`.pm.execas ~ key `.pm.execas;value (`.pm.execas; q; u);`.pm.valp ~ key `.pm.valp; .pm.valp q; value q]}; .z.u; query);
  /- if sync calls are allowed disable async calls to avoid query conflicts
- $[.gw.synccallsallowed and .z.K<3.6;
+ $[.gw.synccallsallowed and not .proc.capabilities`deferred;
    errstr:.gw.errorprefix,"only synchronous calls are allowed";
    [errstr:"";
    if[99h<>type servertype;
@@ -453,7 +453,7 @@ syncexecjpre36:{[query;servertype;joinfunction]
  // check if there are any errors in the returned results
  :$[all res[;0];
   // no errors - join the results
-  [s:@[{(1b;x y)}joinfunction;res[;2];{(0b;"failed to apply supplied join function to results: ",x)}];
+  [s:@[{(1b;$[10h=type x;value(x;y);x y])}joinfunction;res[;2];{(0b;"failed to apply supplied join function to results: ",x)}];
    .gw.formatresponse[s 0;1b;s 1]];
   [failed:where not res[;0];
    .gw.formatresponse[0b;1b;"queries failed on server(s) ",(", " sv string exec servertype from servers where handle in handles failed),".  Error(s) were ","; " sv res[failed][;2]]]
@@ -473,7 +473,7 @@ syncexecjt:{[query;servertype;joinfunction;timeout]
  .[asyncexecjpts;(query;servertype;joinfunction;();timeout;1b);{-30!(x;1b;y)}[.z.w;]];
  }; 
 
-$[.z.K < 3.6;
+$[not .proc.capabilities`deferred;
   [syncexecj:syncexecjpre36;
    syncexec:syncexecjpre36[;;raze]];
   [syncexecj:syncexecjt[;;;0Wn];

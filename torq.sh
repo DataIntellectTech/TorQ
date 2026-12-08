@@ -160,7 +160,9 @@ stop() {
     if [[ ! $port =~ ^[0-9]+$ ]]; then
       port=$(($(eval echo \$$port)))
     fi
-    eval "$cmd `lsof -i :$port -sTCP:LISTEN | awk '{if(NR>1)print $2}'`"
+    # lsof only lists the sockets of processes it is allowed to inspect: where it finds none, use the process's own arguments
+    pid=`lsof -i :$port -sTCP:LISTEN | awk '{if(NR>1)print $2}'`
+    eval "$cmd ${pid:-$(findproc "$1")}"
   fi
  }
 
