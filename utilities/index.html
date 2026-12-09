@@ -956,6 +956,26 @@
   
   
     <li class="md-nav__item">
+      <a href="../claude-skill/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Skill
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../blog/" class="md-nav__link">
         
   
@@ -1512,6 +1532,12 @@ then</p>
 <p>Both mode 0 and mode 1 have the potential for causing the timer to back
 up if the finish time T2 is after the next schedule time. See
 .api.p“.timer.*”for more details.</p>
+<p>A repeating timer runs between a start time and an end time. If the
+start time is in the past, the first run is the next scheduled time after
+now; if it is in the future, the first run is the start time. If that
+first run time is after the end time (for example, the end time has
+already passed), the timer is added to the table as inactive, a warning
+is logged, and it never runs.</p>
 <p><a name="async"></a></p>
 <h2 id="asyncq">async.q</h2>
 <p>kdb+ processes can communicate with each using either synchronous or
@@ -2742,12 +2768,15 @@ given default values.</p>
 </tr>
 <tr>
 <td style="text-align: center;">qcmd</td>
-<td style="text-align: center;">q</td>
+<td style="text-align: center;">$QCMD, the command the stack was started with (q where it is not set)</td>
 </tr>
 </tbody>
 </table>
 <p>The .sys.bgkill function is passed a single argument: the <code>`procname</code> of the process to
-be terminated, as a string.</p>
+be terminated, as a string or a symbol.</p>
+<p>Both functions look only at this user's processes in their own stack (the <code>-stackid</code> that
+torq.sh and .sys.bglaunch pass), so that two stacks run by the same user can use the same
+process names.</p>
 <p>If the default value of "0W" is used for the port, a random port will be chosen
 on which to launch the process. In this case the process will neeed to register
 itself with discovery in order for other processes to be able to connect to it.
@@ -3288,7 +3317,7 @@ namespaces is below- run .api.u namespace*to list the functions.</p>
 <td>.timer.repeat</td>
 <td>function</td>
 <td>.timer</td>
-<td>Add a repeating timer with default next schedule</td>
+<td>Add a repeating timer with default next schedule. If the first run time is after the end time, the timer is added as inactive and a warning is logged</td>
 <td>[timestamp: start time; timestamp: end time; timespan: period; mixedlist: (function and argument list); string: description string]</td>
 <td>null</td>
 </tr>
@@ -3320,8 +3349,8 @@ namespaces is below- run .api.u namespace*to list the functions.</p>
 <td>.timer.rep</td>
 <td>function</td>
 <td>.timer</td>
-<td>Add a repeating timer - more flexibility than .timer.repeat</td>
-<td>[timestamp: execute time; mixedlist: (function and argument list); short: scheduling algorithm for next timer; string: description string; boolean: whether to check if this new function is already present on the schedule]</td>
+<td>Add a repeating timer - more flexibility than .timer.repeat. If the first run time is after the end time, the timer is added as inactive and a warning is logged</td>
+<td>[timestamp: start time; timestamp: end time; timespan: period; mixedlist: (function and argument list); short: scheduling algorithm for next timer; string: description string; boolean: whether to check if this new function is already present on the schedule]</td>
 <td>null</td>
 </tr>
 <tr>

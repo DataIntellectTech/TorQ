@@ -421,6 +421,30 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#choosing-the-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      Choosing the engine
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Choosing the engine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixing-engines" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mixing engines
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#using-the-code-profiler-with-torqsh" class="md-nav__link">
     <span class="md-ellipsis">
       Using the Code Profiler with torq.sh
@@ -713,6 +737,26 @@
   
   
     <li class="md-nav__item">
+      <a href="../claude-skill/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Skill
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../blog/" class="md-nav__link">
         
   
@@ -803,6 +847,30 @@
       Running processes using torq.sh
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-the-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      Choosing the engine
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Choosing the engine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixing-engines" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mixing engines
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1206,7 +1274,7 @@ be used.</p>
 </tr>
 <tr>
 <td>qcmd</td>
-<td>Allows different versions of q to be used or different command line options - rlwap, numactl</td>
+<td>The command this process is started with: another engine, another version of q, or extra options such as rlwrap or numactl. Blank means $QCMD (see <a href="#choosing-the-engine">Choosing the engine</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -1261,6 +1329,78 @@ extras flag can be used in this script. </p>
 <pre><code>$ ./torq.sh start rdb1 -extras -T 60 -w 4000
 $ ./torq.sh start sort1 -extras -s -3
 </code></pre>
+<h2 id="choosing-the-engine">Choosing the engine</h2>
+<p>From version 6.0.0 TorQ runs on kdb+ and KDB-X, and on other engines:
+L, Korze and PeachQ. The engine is chosen with one environment variable,
+QCMD, the command every process is started with. Nothing else in the
+configuration changes. QCMD defaults to q, so an existing stack starts
+as before.</p>
+<pre><code>$ export QCMD=/path/to/engine/q      # before setenv.sh is sourced
+$ . ./setenv.sh
+$ ./torq.sh start all
+</code></pre>
+<p>To run one process with a different command, set the qcmd column of its
+line in process.csv. A blank qcmd means $QCMD. torq.sh, launchprocess.sh
+and .sys.bglaunch all start processes this way.</p>
+<p>Each process works out which engine it is running on when it starts, and
+prints the name and version in the banner and the out log:</p>
+<pre><code>Running on &lt;engine&gt; &lt;version&gt;
+</code></pre>
+<p>The result is held in these variables:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.proc.engine</td>
+<td>The engine: kdb (kdb+ and KDB-X), l, z (Korze), pq (PeachQ), or other</td>
+</tr>
+<tr>
+<td>.proc.enginename</td>
+<td>Its name, as printed in the banner</td>
+</tr>
+<tr>
+<td>.proc.engineversion</td>
+<td>Its version, as printed in the banner</td>
+</tr>
+<tr>
+<td>.proc.capabilities</td>
+<td>A dictionary of the optional features TorQ can use on this process, each 1b or 0b</td>
+</tr>
+</tbody>
+</table>
+<p>The optional features are broadcast publish, deferred responses, unix
+domain sockets, reval, .h.val in .z.ph, and log replay from a named pipe.
+Where one is not there, TorQ takes another route. To ask from your own
+code, use .proc.supports with a feature name or a list of them:</p>
+<pre><code>q).proc.supports`unixsockets
+q).proc.supports`broadcast`deferred
+</code></pre>
+<p>To name the engine yourself rather than let the process work it out, use
+-engine on the command line or the KDBENGINE environment variable, with
+one of kdb, l, z (or korze) and pq (or peachq).</p>
+<h3 id="mixing-engines">Mixing engines</h3>
+<p>A stack can hold processes on different engines: QCMD sets the default,
+and the qcmd column of process.csv sets it for one process. For example,
+to run a stack on PeachQ with one HDB on L, give that HDB's line a qcmd:</p>
+<pre><code>host,port,proctype,procname,U,localtime,g,T,w,load,startwithall,extras,qcmd
+localhost,{KDBBASEPORT}+3,hdb,hdb1,${KDBAPPCONFIG}/passwords/accesslist.txt,1,1,60,4000,${KDBHDB},1,,
+localhost,{KDBBASEPORT}+4,hdb,hdb2,${KDBAPPCONFIG}/passwords/accesslist.txt,1,1,60,4000,${KDBHDB},1,,/path/to/l/q
+</code></pre>
+<p>and start the stack with PeachQ as the default:</p>
+<pre><code>$ export QCMD=/path/to/peachq/q
+$ ./torq.sh start all
+</code></pre>
+<p>hdb1 and every other process with a blank qcmd run on PeachQ; hdb2 runs
+on L. Processes on different engines connect and talk to each other as
+usual. When one engine writes a database that another reads (a WDB and
+an HDB, for example), make sure the reading engine can read the files
+the writing engine wrote: in this example L reads the HDB that PeachQ
+writes.</p>
 <h2 id="using-the-code-profiler-with-torqsh">Using the Code Profiler with torq.sh</h2>
 <p>KDB 4.0 includes an experimental built-in call-stack snapshot primitive that allows
 building a sampling profiler.  The profiler uses the new function <a href="https://code.kx.com/q/ref/dotq/#qprf0-code-profiler"><code>.Q.prf0</code></a>. </p>

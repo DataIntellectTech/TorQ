@@ -1,0 +1,1293 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+      <link rel="icon" href="../graphics/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.37">
+    
+    
+      
+        <title>Anycache System - TorQ</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.8c3ca2c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","UA-51911331-4"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","UA-51911331-4",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=UA-51911331-4",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="grey">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#anycache-system" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="TorQ" class="md-header__button md-logo" aria-label="TorQ" data-md-component="logo">
+      
+  <img src="../graphics/DataIntellect-header-logo.jpg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TorQ
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Anycache System
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="grey"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/DataIntellectTech/TorQ" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="TorQ" class="md-nav__button md-logo" aria-label="TorQ" data-md-component="logo">
+      
+  <img src="../graphics/DataIntellect-header-logo.jpg" alt="logo">
+
+    </a>
+    TorQ
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/DataIntellectTech/TorQ" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheatsheet/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cheat Sheat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gettingstarted/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Getting Started
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../InstallGuide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../utilities/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Utilities
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../handlers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Handlers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conn/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Connection Management
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Processes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Processes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analyticslib/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analytics Library
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataaccess/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Data Access Library
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Monitoring
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visualisation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Visualisation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unittesting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../claude-skill/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Skill
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blog/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    TorQ Blog Posts
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overview
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      Architecture
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Processes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Design decisions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start-demo-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      Quick-Start Demo Install
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-for-existing-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration for existing systems
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#safety-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      Safety and limits
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-setter" class="md-nav__link">
+    <span class="md-ellipsis">
+      Running setter
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running setter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#static-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      Static mode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#request-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      Request mode
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apis" class="md-nav__link">
+    <span class="md-ellipsis">
+      APIs
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="APIs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#getter-any-torq-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      Getter: any TorQ process
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#setter-on-setter-or-over-ipc" class="md-nav__link">
+    <span class="md-ellipsis">
+      Setter: on setter, or over IPC
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kx-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      KX Dashboard
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Operations
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#future-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      Future work
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="anycache-system">Anycache System</h1>
+<h2 id="overview">Overview</h2>
+<p>AnyCache is a caching system meant to be deployed alongside an existing kdb+/q setup. The inspiration came from a recurring client need for a caching system. AnyCache runs queries on a schedule (static mode) or on request (request mode), saves the results to disk, and lets any process or KX Dashboards read them.</p>
+<h2 id="architecture">Architecture</h2>
+<p>Setter builds on a timer (when in static mode) or when triggered (when in request mode). Setter takes in configuration from the <code>cacheconfig.json</code>, and queries the gateway to get the data it builds its caches from. Every main cache can be made up of multiple component caches, which can be specified in the <code>cacheconfig.json</code>.</p>
+<p><img alt="AnyCache architecture showing static and request workflows, TorQ processes, disk layout, and limit enforcement" src="../graphics/anycache-architecture.svg" /></p>
+<p>Each main build lives at <code>&lt;cacherootdir&gt;/&lt;cachename&gt;/&lt;cachename&gt;_&lt;timestamp&gt;/</code>. The main build and each component have <code>start</code> and <code>end</code> timestamp files. The setter writes the main <code>end</code> only after all components finish. Each component stores its result at <code>&lt;component&gt;/data</code>. Static mode provides the stable path through a symbolic link <code>&lt;cacherootdir&gt;/&lt;cachename&gt;/&lt;cachename&gt;</code>. Request input lives alongside builds in <code>&lt;asyncprocessname&gt;_&lt;timestamp&gt;</code>.</p>
+<h2 id="processes">Processes</h2>
+<table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Role in AnyCache</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setter</code></td>
+<td>Builds the caches and writes them to disk. Reads <code>cacheconfig.json</code>, sends its queries to the gateway, and serves the cache to the dashboard. Code: <code>code/processes/setter.q</code>.</td>
+</tr>
+<tr>
+<td><code>gateway</code></td>
+<td>Receives and runs setter's queries and returns the results.</td>
+</tr>
+<tr>
+<td>TorQ processes</td>
+<td>Loads <code>code/common/getter.q</code>, which allows it to read static builds and write cache requests.</td>
+</tr>
+<tr>
+<td>KX Dashboard</td>
+<td>A separate q process that connects to setter and polls its read API.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="design-decisions">Design decisions</h2>
+<ul>
+<li><strong>Dedicated setter.</strong> The setter owns scheduling, validation, result assembly, persistence, and the read API. The gateway continues to own query dispatch to the existing database processes. Builds still use the estate’s gateway and database capacity, and the setter waits for replies during a build.</li>
+<li><strong>AnyMap on disk.</strong> The setter writes component results using <a href="../code/common/anymaputils.q"><code>anymaputils.q</code></a>. q readers open the data by its base filename. AnyMap can use companion files with <code>#</code> and <code>##</code> suffixes, so keep those files with the base file when copying or moving a snapshot. Request writers and filesystem readers need access to the corresponding cache directory.</li>
+<li><strong>Stable static path.</strong> On Unix, the setter repoints the <code>&lt;cachename&gt;</code> symlink after completing a build and then removes older static builds. The getter can use the same path on every refresh. Consumers that need the exact build can use <code>latestcache[]</code> and its timestamped path while it is retained.</li>
+<li><strong>Limits at each stage.</strong> Date checks keep oversized request ranges from reaching the gateway. Per-server row and size checks keep oversized results from crossing IPC. The gateway timeout bounds the wait for each server call, and the setter checks the combined size before persisting it. These checks still leave query execution and result assembly subject to the memory available in each process.</li>
+</ul>
+<h2 id="quick-start-demo-install">Quick-Start Demo Install</h2>
+<p>To install, run <code>demosetup.sh</code>.</p>
+<p>It pulls the TorQ Finance Starter Pack, then lays TorQ on top with the anycache system.</p>
+<p>demosetup script:</p>
+<pre><code>mkdir &quot;anycachedemo&quot;
+cd &quot;anycachedemo&quot;
+git clone &quot;https://github.com/DataIntellectTech/TorQ-Finance-Starter-Pack&quot; &quot;.&quot;
+mkdir &quot;temp&quot;
+cd &quot;temp&quot;
+git clone -b &quot;anycache&quot; &quot;https://github.com/bsofjan/TorQ.git&quot; &quot;.&quot;
+cp -a &quot;.&quot; &quot;..&quot;
+cd &quot;..&quot;
+rm -rf &quot;temp&quot;
+rm -rf &quot;.git&quot;
+</code></pre>
+<p>Then in <code>setenv.sh</code> set <code>KDBX</code> to your KDB-X (5.0) binary and, if needed, <code>KDBBASEPORT</code>, and start everything:</p>
+<pre><code>./torq.sh start all
+./torq.sh summary
+</code></pre>
+<p><code>setter1</code> starts with the rest, on port <code>KDBBASEPORT+24</code>.</p>
+<h2 id="configuration-for-existing-systems">Configuration for existing systems</h2>
+<p>Setter reads <code>cacheconfig.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cacherootdir</code></td>
+<td>Required</td>
+<td>Folder the caches are written to.</td>
+</tr>
+<tr>
+<td><code>cachename</code></td>
+<td>Required</td>
+<td>Name of the cache, used for folder names.</td>
+</tr>
+<tr>
+<td><code>asyncprocessname</code></td>
+<td>Required</td>
+<td>Folder prefix for cache requests.</td>
+</tr>
+<tr>
+<td><code>componentcaches.&lt;name&gt;.datasource</code></td>
+<td>Required</td>
+<td>Where static mode queries run, eg <code>rdb</code></td>
+</tr>
+<tr>
+<td><code>componentcaches.&lt;name&gt;.staticmode</code></td>
+<td>Required in static mode</td>
+<td>Query run for that component cache in static mode.</td>
+</tr>
+<tr>
+<td><code>setter.mode</code></td>
+<td>Required</td>
+<td><code>request</code> for request mode, anything else (eg <code>static</code>) for static mode</td>
+</tr>
+<tr>
+<td><code>setter.interval</code></td>
+<td>Required</td>
+<td>In static mode, the time between builds, eg <code>0D00:01</code>.</td>
+</tr>
+<tr>
+<td><code>setter.cachestokeep</code></td>
+<td><code>3</code></td>
+<td>Request mode: builds and requests kept on disk</td>
+</tr>
+<tr>
+<td><code>setter.maxresultmb</code></td>
+<td><code>1024</code></td>
+<td>Largest result a query can return from a server, and largest result saved, in MB</td>
+</tr>
+<tr>
+<td><code>setter.maxrows</code></td>
+<td><code>10000000</code></td>
+<td>Most rows a query can return from a server.</td>
+</tr>
+<tr>
+<td><code>setter.querytimeout</code></td>
+<td><code>0D00:01</code></td>
+<td>Longest a query can take before the gateway times it out, eg <code>0D00:01</code>, which is used if not set</td>
+</tr>
+<tr>
+<td><code>setter.maxdatespan</code></td>
+<td><code>7</code></td>
+<td>Request mode: most days a query can cover</td>
+</tr>
+<tr>
+<td><code>setter.flushhours</code></td>
+<td><code>24</code></td>
+<td>Hours a build or request is kept before the hourly flush deletes it</td>
+</tr>
+</tbody>
+</table>
+<p>Example <code>cacheconfig.json</code>:</p>
+<pre><code class="language-json">{ 
+    &quot;cacherootdir&quot;: &quot;/path/to/anycachedata&quot;,
+    &quot;cachename&quot;: &quot;myfirstcache&quot;,
+    &quot;asyncprocessname&quot;: &quot;asynccache&quot;,
+    &quot;componentcaches&quot;:{ 
+        &quot;cache1&quot;: { 
+            &quot;analytic&quot;: &quot;analytic1&quot;, 
+            &quot;datasource&quot;: &quot;rdb&quot;,
+            &quot;staticmode&quot;: &quot;select by sym from trade&quot;
+        }, 
+        &quot;cache2&quot;: { 
+            &quot;analytic&quot;: &quot;analytic2&quot;, 
+            &quot;datasource&quot;: &quot;rdb&quot;,
+            &quot;staticmode&quot;: &quot;select by sym from quote&quot;
+        } 
+    }, 
+   &quot;getter&quot;:{ 
+    &quot;interval&quot;: &quot;0D00:05&quot;
+   },
+   &quot;setter&quot;:{ 
+    &quot;mode&quot;: &quot;request&quot;, 
+    &quot;interval&quot;: &quot;0D00:01&quot;,
+    &quot;cachestokeep&quot;: 3,
+    &quot;compression&quot;: &quot;16 3 0&quot;,
+    &quot;maxresultmb&quot;: 1024,
+    &quot;maxrows&quot;: 10000000,
+    &quot;querytimeout&quot;: &quot;0D00:01&quot;,
+    &quot;maxdatespan&quot;: 7,
+    &quot;flushhours&quot;: 24
+   }
+}
+</code></pre>
+<p>Pay extra care to the <code>cacherootdir</code> and <code>setter.mode</code> field in <code>cacheconfig.json</code> as you will need to update these.</p>
+<p>You will need to create the following files:</p>
+<ol>
+<li><code>appconfig/passwords/accesslist.txt</code></li>
+</ol>
+<pre><code>discovery:pass
+feed:pass
+iexfeed:pass
+gateway:pass
+hdb:pass
+housekeeping:pass
+kill:pass
+monitor:pass
+rdb:pass
+reporter:pass
+sort:pass
+tickerplant:pass
+wdb:pass
+chainedtp:pass
+sortworker:pass
+metrics:pass
+vwapsub:pass
+dqc:pass
+dqcdb:pass
+dqe:pass
+dqedb:pass
+segmentedtickerplant:pass
+filealerter:pass
+admin:admin
+idb:pass
+setter:pass
+</code></pre>
+<p>If you have the file above, add the final line <code>setter:pass</code> to your existing file.</p>
+<ol>
+<li><code>appconfig/passwords/setter.txt</code></li>
+</ol>
+<pre><code>setter:pass
+</code></pre>
+<ol>
+<li><code>appconfig/settings/setter.q</code></li>
+</ol>
+<pre><code>// Bespoke Setter config
+
+\d .servers
+enabled:1b
+CONNECTIONS: `gateway       // Setter connects to processes
+HOPENTIMEOUT:30000
+</code></pre>
+<ol>
+<li><code>appconfig/process.csv</code></li>
+</ol>
+<pre><code>host,port,proctype,procname,U,localtime,g,T,w,load,startwithall,extras,qcmd
+localhost,{KDBBASEPORT}+1,discovery,discovery1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,0,,,${KDBCODE}/processes/discovery.q,1,,q
+localhost,{KDBBASEPORT},segmentedtickerplant,stp1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,0,,,${KDBCODE}/processes/segmentedtickerplant.q,1,-schemafile ${TORQAPPHOME}/database.q -tplogdir ${KDBTPLOG},q
+localhost,{KDBBASEPORT}+2,rdb,rdb1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,1,180,,${KDBCODE}/processes/rdb.q,1,,q
+localhost,{KDBBASEPORT}+3,hdb,hdb1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,1,60,4000,${KDBHDB},1,,q
+localhost,{KDBBASEPORT}+4,hdb,hdb2,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,1,60,4000,${KDBHDB},1,,q
+localhost,{KDBBASEPORT}+5,wdb,wdb1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,1,,,${KDBCODE}/processes/wdb.q,1,,q
+localhost,{KDBBASEPORT}+6,sort,sort1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,1,,,${KDBCODE}/processes/wdb.q,1,-s -2 -parentproctype wdb,q
+localhost,{KDBBASEPORT}+7,gateway,gateway1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,1,,4000,${KDBCODE}/processes/gateway.q,1,,q
+localhost,{KDBBASEPORT}+8,kill,killtick,,1,0,,,${KDBCODE}/processes/kill.q,0,,q
+localhost,{KDBBASEPORT}+9,monitor,monitor1,,1,0,,,${KDBCODE}/processes/monitor.q,1,,q
+localhost,{KDBBASEPORT}+10,tickerlogreplay,tpreplay1,,1,0,,,${KDBCODE}/processes/tickerlogreplay.q,0,,q
+localhost,{KDBBASEPORT}+11,housekeeping,housekeeping1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,0,,,${KDBCODE}/processes/housekeeping.q,1,,q
+localhost,{KDBBASEPORT}+12,reporter,reporter1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,0,,,${KDBCODE}/processes/reporter.q,1,,q
+localhost,{KDBBASEPORT}+13,filealerter,filealerter1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,1,,,${KDBCODE}/processes/filealerter.q,1,,q
+localhost,{KDBBASEPORT}+14,feed,feed1,,1,0,,,${KDBAPPCODE}/tick/feed.q,1,,q
+localhost,{KDBBASEPORT}+15,segmentedchainedtickerplant,sctp1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,0,,,${KDBCODE}/processes/segmentedtickerplant.q,1,-parentproctype segmentedtickerplant,q
+localhost,{KDBBASEPORT}+16,sortworker,sortworker1,,1,1,,,${KDBCODE}/processes/wdb.q,1,-parentproctype wdb,q
+localhost,{KDBBASEPORT}+17,sortworker,sortworker2,,1,1,,,${KDBCODE}/processes/wdb.q,1,-parentproctype wdb,q
+localhost,{KDBBASEPORT}+18,metrics,metrics1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,1,,,${KDBAPPCODE}/processes/metrics.q,1,,q
+localhost,{KDBBASEPORT}+19,iexfeed,iexfeed1,,1,0,,,${KDBAPPCODE}/processes/iexfeed.q,1,,q
+localhost,{KDBBASEPORT}+20,dqc,dqc1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,1,,,${KDBCODE}/processes/dqc.q,1,-parentproctype dqcommon,q
+localhost,{KDBBASEPORT}+21,dqcdb,dqcdb1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,1,60,4000,${KDBDQCDB},1,,q
+localhost,{KDBBASEPORT}+22,dqe,dqe1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,1,,,${KDBCODE}/processes/dqe.q,1,-parentproctype dqcommon,q
+localhost,{KDBBASEPORT}+23,dqedb,dqedb1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,1,60,4000,${KDBDQEDB},1,,q
+localhost,{KDBBASEPORT}+24,setter,setter1,${TORQAPPHOME}/appconfig/passwords/accesslist.txt,1,0,,,${KDBCODE}/processes/setter.q,1,,q
+</code></pre>
+<p>If you have the file above, add the final setter line to your existing file.</p>
+<p>Config is read when a process starts, so restart setter after a change:</p>
+<pre><code>./torq.sh stop setter1 &amp;&amp; ./torq.sh start setter1
+</code></pre>
+<h2 id="safety-and-limits">Safety and limits</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What is enforced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Setter before dispatch</strong></td>
+<td>Request queries must be qSQL <code>select</code> strings with date filter. The setter checks the number of dates against <code>maxdatespan</code>.</td>
+</tr>
+<tr>
+<td><strong>RDB or HDB before reply</strong></td>
+<td>The database evaluates the query, then checks the result against <code>maxrows</code> and <code>maxresultmb</code>.</td>
+</tr>
+<tr>
+<td><strong>Gateway while waiting</strong></td>
+<td>The gateway returns a timeout error if the queued or running call exceeds <code>querytimeout</code>.</td>
+</tr>
+<tr>
+<td><strong>Setter before writing</strong></td>
+<td>The setter combines server results and checks the combined size against <code>maxresultmb</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>We can also manage workspace limits through TorQ’s process settings and monitor the gateway, database, and setter processes independently.</p>
+<h2 id="running-setter">Running setter</h2>
+<p>Both modes check every hour and delete caches and requests older than <code>flushhours</code>.</p>
+<h3 id="static-mode">Static mode</h3>
+<p>Set <code>"mode": "static"</code> and an <code>interval</code>. Every interval setter runs each component cache's <code>staticmode</code> query through the gateway and saves a new build. When the build completes, the <code>&lt;cachename&gt;</code> symlink moves to it and older builds are deleted.</p>
+<p>Read the newest static cache build from any TorQ process. Each component cache is loaded into <code>.anycache.cache.&lt;name&gt;</code>:</p>
+<pre><code>q).anycache.getter.loadcaches[]
+q).anycache.cache.cache1
+sym | time                          price size stop cond ex side
+----| ----------------------------------------------------------
+AAPL| 2026.10.28D11:42:28.096582000 72.95 86   0         N  buy 
+AIG | 2026.10.28D11:42:28.096582000 34.84 47   0    K    O  sell
+AMD | 2026.10.28D11:42:27.296632000 33.26 9    0    N    N  sell
+</code></pre>
+<h3 id="request-mode">Request mode</h3>
+<p>Set <code>"mode": "request"</code>. There is no timer: a user asks for a cache, then setter builds it when triggered.</p>
+<ol>
+<li>From any TorQ process, write a request with one query per component cache. It is saved as an args file in an <code>&lt;asyncprocessname&gt;_&lt;timestamp&gt;</code> folder:</li>
+</ol>
+<pre><code class="language-sql">q)q1:&quot;select from trade where date = 2026.10.28, sym=`AAPL&quot;
+q)q2:&quot;select from quote where date = 2026.10.28, sym=`AAPL&quot;
+q).anycache.getter.requestnewcache `cache1`cache2!{enlist[`query]!enlist x} each (q1;q2)
+`:&lt;cacherootdir&gt;/myfirstcache/asynccache_2026.10.28D09:35:57.161384000/args
+</code></pre>
+<ol>
+<li>Trigger the build on setter. It builds the newest request:</li>
+</ol>
+<pre><code>h:hopen `:setterhost:setterport:user:password;
+(neg h)&quot;.anycache.setter.detectandwritecache[]&quot;
+</code></pre>
+<p>Request queries must be a select or exec that filters on a date with <code>=</code> or <code>within</code>, covering at most <code>maxdatespan</code> days.<br />
+Results over <code>maxresultmb</code> or <code>maxrows</code> are stopped on the rdb or hdb, before they are sent back through the gateway. Queries longer than <code>querytimeout</code> are timed out by the gateway. Only the last <code>cachestokeep</code> builds and requests are kept.</p>
+<h2 id="apis">APIs</h2>
+<p>Examples of APIs below with three mock trades and quotes. Paths start with your <code>cacherootdir</code>.</p>
+<h3 id="getter-any-torq-process">Getter: any TorQ process</h3>
+<p><code>.anycache.getter.loadcaches[]</code> loads the newest static build into <code>.anycache.cache.&lt;name&gt;</code>, one variable per component cache. Static mode only, as it reads through the <code>&lt;cachename&gt;</code> symlink.</p>
+<pre><code>q).anycache.getter.loadcaches[]
+q).anycache.cache.cache2
+sym  time                          bid   ask   bsize asize mode ex src  
+------------------------------------------------------------------------
+AAPL 2026.10.28D11:31:43.521507000 78.28 79.37 131   99    B    N  DB   
+AIG  2026.10.28D11:31:43.521507000 33.24 34.85 41    77    A    O  GETGO
+AMD  2026.10.28D11:31:40.321631000 33.84 35.02 100   72    Z    N  GETGO
+</code></pre>
+<p><code>.anycache.getter.requestnewcache[args]</code> saves a cache request for request mode. <code>args</code> maps each component cache to a dictionary with its <code>query</code>. It returns the path of the saved args file.</p>
+<pre><code class="language-sql">q)q1:&quot;select from trade where date = 2026.10.28, sym=`AAPL&quot;
+q)q2:&quot;select from quote where date = 2026.10.28, sym=`AAPL&quot;
+q).anycache.getter.requestnewcache `cache1`cache2!{enlist[`query]!enlist x} each (q1;q2)
+`:&lt;cacherootdir&gt;/myfirstcache/asynccache_2026.10.28D09:35:57.161384000/args
+</code></pre>
+<h3 id="setter-on-setter-or-over-ipc">Setter: on setter, or over IPC</h3>
+<p><code>.anycache.setter.detectandwritecache[]</code> builds the caches now. In static mode it is what the timer runs. In request mode it builds the newest request. The setter's log shows each step:</p>
+<pre><code>q).anycache.setter.detectandwritecache[]
+</code></pre>
+<pre><code>starting new main cache build &lt;cacherootdir&gt;/myfirstcache/myfirstcache_2026.10.28D09:42:28.548395000
+component caches to build: cache1, cache2
+requesting data for component cache cache1 from rdb
+saving data for component cache cache1 to &lt;cacherootdir&gt;/myfirstcache/myfirstcache_2026.10.28D09:42:28.548395000/cache1/data
+data save completed for component cache cache1
+main cache build completed &lt;cacherootdir&gt;/myfirstcache/myfirstcache_2026.10.28D09:42:28.548395000
+</code></pre>
+<p><code>.anycache.setter.getcache[name]</code> returns a component cache from the newest completed build.</p>
+<pre><code>q).anycache.setter.getcache[`cache2]
+sym  time                          bid   ask   bsize asize mode ex src  
+------------------------------------------------------------------------
+AAPL 2026.10.28D11:42:28.496662000 72.65 73.42 48    80    B    N  GETGO
+AIG  2026.10.28D11:42:27.696826000 34.54 35.08 97    49    Z    O  SUN  
+AMD  2026.10.28D11:42:27.696826000 32.43 33.55 158   136   N    N  BARX
+</code></pre>
+<p><code>.anycache.setter.cachebuilds[]</code> returns one row per build on disk, newest first. A build without an <code>end</code> time is still running or failed.</p>
+<pre><code>q).anycache.setter.cachebuilds[]
+build                                      start                         end                           componentcaches 
+-----------------------------------------------------------------------------------------------------------------------
+myfirstcache_2026.10.28D09:42:28.548395000 2026.10.28D09:42:28.548419000 2026.10.28D09:42:28.578025000 &quot;cache1, cache2&quot;
+</code></pre>
+<p><code>.anycache.setter.latestcache[]</code> returns the path of the newest completed build.</p>
+<pre><code>q).anycache.setter.latestcache[]
+`:&lt;cacherootdir&gt;/myfirstcache/myfirstcache_2026.10.28D09:42:28.548395000
+</code></pre>
+<p><code>.anycache.setter.flushcaches[]</code> deletes every build and request older than <code>flushhours</code>. Setter runs it every hour.</p>
+<pre><code>q).anycache.setter.flushcaches[]
+</code></pre>
+<h2 id="kx-dashboard">KX Dashboard</h2>
+<p>Setter exposes the newest completed cache build over IPC:</p>
+<ul>
+<li><code>.anycache.setter.getcache[</code>cache1]` - data of a component cache from the newest completed build</li>
+<li><code>.anycache.setter.cachebuilds[]</code> - one row per cache build on disk: name, start, end and component caches</li>
+<li><code>.anycache.setter.latestcache[]</code> - path of the newest completed build</li>
+</ul>
+<p>KX Dashboards connects to setter.</p>
+<ol>
+<li>In KX Dashboards add a Connection to setter process.</li>
+<li>Add a Query data source on that connection, set Subscription to Polling every few seconds, and point a Data Grid at it:</li>
+</ol>
+<pre><code>.anycache.setter.getcache[`cache1]
+</code></pre>
+<p>Same for <code>cache2</code>.
+3. Add a third data source for the cache builds and show it in a Data Grid:</p>
+<pre><code>.anycache.setter.cachebuilds[]
+</code></pre>
+<p>KX Dashboard showing Anycache system in operation
+<img alt="KX Dashboard showing Anycache system in operation" src="../graphics/anycache-kx-dashboard.png" /></p>
+<h2 id="operations">Operations</h2>
+<p>Both modes check every hour and delete caches and requests older than <code>flushhours</code>.</p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No builds or no static refresh</td>
+<td>Check <code>./torq.sh summary</code>, the resolved config, gateway discovery, and the static <code>setter.interval</code>. In request mode, check that the request directory has <code>args</code> and that a trigger reached the setter.</td>
+</tr>
+<tr>
+<td>Build has a start time and no end time</td>
+<td>Check the setter log for the failing component, then check gateway and database logs for query errors, permissions, size or row limits, or timeouts. Verify available disk space and cache-directory permissions if the query succeeded.</td>
+</tr>
+<tr>
+<td>Getter cannot load the static cache</td>
+<td>Check that the stable path resolves to a completed build and all configured components contain readable AnyMap files. Compare the config loaded by reader and setter.</td>
+</tr>
+<tr>
+<td>Dashboard has stale or missing data</td>
+<td>Compare the setter port and <code>latestcache[]</code> with the last successful build in <code>cachebuilds[]</code>. Check the dashboard polling connection and the data grid query.</td>
+</tr>
+<tr>
+<td>Old entries remain on disk</td>
+<td>Check <code>flushhours</code> and the setter log. Both modes register hourly cleanup. Run <code>.anycache.setter.flushcaches[]</code> on the setter to apply it immediately.</td>
+</tr>
+</tbody>
+</table>
+<p>Config is read when a process starts, so restart setter after a change.</p>
+<pre><code class="language-bash">./torq.sh stop setter1 &amp;&amp; ./torq.sh start setter1
+</code></pre>
+<p>Reload the config in TorQ readers and request writers as well.</p>
+<h2 id="future-work">Future work</h2>
+<ul>
+<li><strong>Make AnyCache a KDB-X module.</strong> Setter and getter run inside TorQ today. As a KDB-X module, AnyCache could be loaded into any KDB-X process.</li>
+<li><strong>Accept functional selects as well as qsql.</strong> Request queries must be qsql strings today. The main change is to make setter able to accept functional selects.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy 2020 Data Intellect Limited.  Kx &reg and kdb+ are registered trademarks of Kx Systems Inc.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/DataIntellectTech" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M186.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M480 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/data_intellect" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/company/data-intellect-challenge-accepted" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d6f25eb3.min.js"></script>
+      
+    
+  </body>
+</html>
