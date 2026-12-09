@@ -213,7 +213,7 @@ The parameters following procname set the following:
   |load                             |  Files or database directory to load|
   |startwithall                     |  Determine if process is started when all is specified| 
   |extras                           |  Specify any additional parameters|
-  |qcmd                             |  Allows different versions of q to be used or different command line options - rlwap, numactl|
+  |qcmd                             |  The command this process is started with: another engine, another version of q, or extra options such as rlwrap or numactl. Blank means $QCMD (see [Choosing the engine](#choosing-the-engine))|
 
 Where U/g/T/w are standard q command line arguments and localtime and 
 load are TorQ command line parameters. 
@@ -276,6 +276,79 @@ extras flag can be used in this script.
 $ ./torq.sh start rdb1 -extras -T 60 -w 4000
 $ ./torq.sh start sort1 -extras -s -3
 ```
+
+Choosing the engine
+-------------------
+
+From version 6.0.0 TorQ runs on kdb+ and KDB-X, and on other engines:
+L, Korze and PeachQ. The engine is chosen with one environment variable,
+QCMD, the command every process is started with. Nothing else in the
+configuration changes. QCMD defaults to q, so an existing stack starts
+as before.
+
+```
+$ export QCMD=/path/to/engine/q      # before setenv.sh is sourced
+$ . ./setenv.sh
+$ ./torq.sh start all
+```
+
+To run one process with a different command, set the qcmd column of its
+line in process.csv. A blank qcmd means $QCMD. torq.sh, launchprocess.sh
+and .sys.bglaunch all start processes this way.
+
+Each process works out which engine it is running on when it starts, and
+prints the name and version in the banner and the out log:
+
+```
+Running on <engine> <version>
+```
+
+The result is held in these variables:
+
+  |Variable                         |  Description|
+  |---------------------------------| ----------------------------|
+  |.proc.engine                     |  The engine: kdb (kdb+ and KDB-X), l, z (Korze), pq (PeachQ), or other|
+  |.proc.enginename                 |  Its name, as printed in the banner|
+  |.proc.engineversion              |  Its version, as printed in the banner|
+  |.proc.capabilities               |  A dictionary of the optional features TorQ can use on this process, each 1b or 0b|
+
+The optional features are broadcast publish, deferred responses, unix
+domain sockets, reval, .h.val in .z.ph, and log replay from a named pipe.
+Where one is not there, TorQ takes another route. To ask from your own
+code, use .proc.supports with a feature name or a list of them:
+
+```
+q).proc.supports`unixsockets
+q).proc.supports`broadcast`deferred
+```
+
+To name the engine yourself rather than let the process work it out, use
+-engine on the command line or the KDBENGINE environment variable, with
+one of kdb, l, z (or korze) and pq (or peachq).
+
+### Mixing engines
+
+A stack can hold processes on different engines: QCMD sets the default,
+and the qcmd column of process.csv sets it for one process. For example,
+to run a stack on PeachQ with one HDB on L, give that HDB's line a qcmd:
+
+    host,port,proctype,procname,U,localtime,g,T,w,load,startwithall,extras,qcmd
+    localhost,{KDBBASEPORT}+3,hdb,hdb1,${KDBAPPCONFIG}/passwords/accesslist.txt,1,1,60,4000,${KDBHDB},1,,
+    localhost,{KDBBASEPORT}+4,hdb,hdb2,${KDBAPPCONFIG}/passwords/accesslist.txt,1,1,60,4000,${KDBHDB},1,,/path/to/l/q
+
+and start the stack with PeachQ as the default:
+
+```
+$ export QCMD=/path/to/peachq/q
+$ ./torq.sh start all
+```
+
+hdb1 and every other process with a blank qcmd run on PeachQ; hdb2 runs
+on L. Processes on different engines connect and talk to each other as
+usual. When one engine writes a database that another reads (a WDB and
+an HDB, for example), make sure the reading engine can read the files
+the writing engine wrote: in this example L reads the HDB that PeachQ
+writes.
 
 Using the Code Profiler with torq.sh
 ------------------------------------

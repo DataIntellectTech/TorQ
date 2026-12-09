@@ -41,6 +41,14 @@ Head to the address it gives you to check if your changes have worked. More info
 ## Licences
 Third party licenses have been used, see Licenses, Apache 2.0 and OpenLDAP, kdbldap.so   
 ## Release Notes
+- **6.0.0, Dec 2026**
+  * TorQ runs on kdb+ and KDB-X, and on other engines: L, Korze and PeachQ.  No change is needed for an existing stack
+  * Choose the engine with QCMD, or the qcmd column of process.csv for a single process; torq.sh, launchprocess.sh and .sys.bglaunch all start processes with it
+  * Engine detection at start-up: .proc.engine, .proc.enginename, .proc.engineversion and .proc.capabilities; -engine or KDBENGINE to set it yourself
+  * Code and tests made portable across engines
+  * Fixes to the segmented tickerplant, the WDB end-of-day merge in col mode, the data-access postback, launchprocess.sh arguments and the setter
+  * AnyCache: setter and getter, cacheconfig.json, docs
+  * Fix end of day firing twice when the clocks change; fix the timer scheduling window
 - **5.2.12, Nov 2025**
   * Update to Partbyfirstchar to group save by first character 
 - **5.2.11, Nov 2025**
