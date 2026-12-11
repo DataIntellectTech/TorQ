@@ -17,7 +17,7 @@ case $key in
     shift # past value
     ;;
     -r|--releasedir)
-    releasedir=`realpath "$2"`
+    releasedir="$(realpath "$(dirname "$2")")/$(basename "$2")"
     shift # past argument
     shift # past value
     ;;
@@ -27,7 +27,7 @@ case $key in
     shift # past value
     ;;
     -d|--data)
-    data=`realpath "$2"`
+    data="$(realpath "$(dirname "$2")")/$(basename "$2")"
     shift # past argument
     shift # past value
     ;;
@@ -255,13 +255,17 @@ echo "============================================================="
 echo "doing necessary repalcements in torq.sh setenv.sh and processes"
 echo "============================================================="
 
-sed -i "/^hostnames=/a cd $releasedir/TorQ/latest" $releasedir/bin/torq.sh
+sed -i.bak "/^hostnames=/a\\
+cd $releasedir/TorQ/latest
+" $releasedir/bin/torq.sh
 
-sed -i "s|export TORQHOME=.*|export TORQHOME=$releasedir/TorQ/latest|" $releasedir/bin/setenv.sh
+sed -i.bak "s|export TORQHOME=.*|export TORQHOME=$releasedir/TorQ/latest|" $releasedir/bin/setenv.sh
 
-sed -i "s|export TORQAPPHOME=.*|export TORQAPPHOME=$releasedir/TorQApp/latest|" $releasedir/bin/setenv.sh
+sed -i.bak "s|export TORQAPPHOME=.*|export TORQAPPHOME=$releasedir/TorQApp/latest|" $releasedir/bin/setenv.sh
 
-sed -i "s|export TORQDATAHOME=.*|export TORQDATAHOME=$releasedir/data|" $releasedir/bin/setenv.sh
+sed -i.bak "s|export TORQDATAHOME=.*|export TORQDATAHOME=$releasedir/data|" $releasedir/bin/setenv.sh
+
+rm $releasedir/bin/torq.sh.bak $releasedir/bin/setenv.sh.bak
 
 echo ""
 echo "============================================================="
