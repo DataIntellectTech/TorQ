@@ -29,10 +29,14 @@ else
   exit 1
 fi
 
-hostips=`hostname -I`
-hostnames=`hostname -A`
-#hostips=`ip -4 addr show scope global | grep inet | awk '{print $2}' | cut -d '/' -f 1`            # hostips for Arch based Linux distributions
-#hostnames=`getent hosts $hostips | awk '{print $2}'`                                               # hostnames for Arch based Linux distributions
+# this host's addresses and names, one of which a process's configured host must be for torq.sh to run it here:
+# hostname -I, -A and -i are Linux's hostname (Debian's, Red Hat's); where it has no -I (macOS, BSD, BusyBox), the
+# addresses come from ip and ifconfig, whichever is installed, and uname -n is always one of the names
+if ! hostips=$(hostname -I 2>/dev/null); then
+  hostips=$({ ip -o addr show; ifconfig; } 2>/dev/null | awk '$3~/^inet6?$/{split($4,a,"/"); print a[1]} $1~/^inet6?$/{print $2}')
+fi
+hostnames="$(hostname -A 2>/dev/null) $(uname -n)"
+hostip=$(hostname -i 2>/dev/null || awk 'NR==1' <<< "$hostips")
 
 findcsvcol() {
   head -1 $CSVPATH | tr ',' '\012' | grep -wn $1 | cut -f 1 -d ':'                                  # find column number of inputted header name
@@ -78,7 +82,7 @@ startline() {
 start() {
   procno=$(awk '/,'$1',/{print NR}' "$CSVPATH")
   host=$(getfield "$procno" "host")
-  if [[ $host == "localhost" || $host == `hostname -i`  ||  
+  if [[ $host == "localhost" || $host == "$hostip"  ||  
         ${hostips[@]}  =~ $host || ${hostnames[@]} =~ $host ]]; then
     if [[ -z $(findproc "$1") ]]; then                                                              # check process not running
       sline=$(startline "$1")                                                                       # line to run each process
@@ -109,7 +113,7 @@ print() {
 debug() {
   procno=$(awk '/,'$1',/{print NR}' "$CSVPATH")
   host=$(getfield "$procno" "host")
-  if [[ $host == "localhost" || $host == `hostname -i`  ||
+  if [[ $host == "localhost" || $host == "$hostip"  ||
         ${hostips[@]}  =~ $host || ${hostnames[@]} =~ $host ]]; then
     if [[ -z $(findproc "$1") ]]; then                             
       sline=$(startline "$1")                                                                       # get start line for process
@@ -126,7 +130,7 @@ debug() {
 summary() {
   procno=$(awk '/,'$1',/{print NR}' "$CSVPATH")
   host=$(getfield "$procno" "host")
-  if [[ $host == "localhost" || $host == `hostname -i`  ||                                          # check if process is configured to run on current host
+  if [[ $host == "localhost" || $host == "$hostip"  ||                                          # check if process is configured to run on current host
         ${hostips[@]}  =~ $host || ${hostnames[@]} =~ $host ]]; then
     if [[ -z $(findproc "$1") ]]; then                                                              # check process not running
         printf "%s | %s | down |" "$(date '+%H:%M:%S')" "$1"                                        # summary table row for down process
