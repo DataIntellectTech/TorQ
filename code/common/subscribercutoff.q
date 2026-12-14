@@ -16,7 +16,7 @@ checksubs:{
 
 	//if a handle exceeds the breachlimit, close the handle, call .z.pc and log the handle being closed.
 	{[handle].lg.o[`subscribercutoff;"Cutting off subscriber on handle ",(string handle)," due to large buffer size at ",(string sum .z.W handle)," bytes"];
-         @[hclose;handle;{.lg.e[`subscribercutoff;"Failed to close handle ",string handle]}]; .z.pc handle} each where .subcut.state >= breachlimit;
+         @[hclose;handle;{[h;e].lg.e[`subscribercutoff;"Failed to close handle ",string[h],": ",e]}[handle]]; .z.pc handle} each where .subcut.state >= breachlimit;
 	}
 
 //if cut is enabled and timer code has been loaded, start timer for subscriber cut-off, else output error.
