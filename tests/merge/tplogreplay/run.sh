@@ -12,7 +12,7 @@ mkdir ${testpath}/tempmergedir
 ${TORQHOME}/torq.sh start all -csv ${testpath}/process.csv
 
 # Start test proc
-${RLWRAP} ${QCMD} ${TORQHOME}/torq.q \
+/usr/bin/rlwrap q ${TORQHOME}/torq.q \
  -proctype test -procname tplogtest \
  -procfile ${testpath}/process.csv \
  -load ${KDBTESTS}/helperfunctions.q ${testpath}/database.q ${testpath}/settings.q ${KDBCODE}/processes/tickerlogreplay.q\
