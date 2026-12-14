@@ -16,7 +16,7 @@ opencloseonly:@[value;`opencloseonly;0b] 	// whether we only log opening and clo
 // Create a clients table
 clients:@[value;`clients;([w:`int$()]ipa:`symbol$();u:`symbol$();a:`int$();k:`date$();K:`float$();c:`int$();s:`int$();o:`symbol$();f:`symbol$();pid:`int$();port:`int$();startp:`timestamp$();endp:`timestamp$();lastp:`timestamp$();hits:`int$();errs:`int$();sz:`long$())]
 
-unregistered:{except[key .z.W;exec w from`CLIENTS]} / .clients.addw each unregistered[]
+unregistered:{except[key .z.W;exec w from`.clients.clients]} / .clients.addw each unregistered[]
 cleanup:{ / cleanup closed or idle entries
     if[count w0:exec w from`.clients.clients where not .dotz.livehn w;
         update endp:.proc.cp[],w:0Ni from`.clients.clients where w in w0];
