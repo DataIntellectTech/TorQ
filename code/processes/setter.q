@@ -165,9 +165,18 @@ setter.querygateway:{[gateway;query;servertypes]
 //Whether a where clause constraint from parse filters on date, e.g. (within;`date;(enlist;2026.11.03;2026.11.04))
 setter.isdatefilter:{[constraint] $[1<count constraint; `date~constraint 1; 0b]};
 
+//A request query as a functional select: qsql strings are parsed, functional forms are returned as they are
+//The where clause is left as a list of constraints, the shape ?[t;c;b;a] takes, so value runs it on the rdb or hdb
+//e.g. setter.tofunctional "select from trade where date=2026.11.03, sym=`AAPL"
+//  (?;`trade;((=;`date;2026.11.03);(=;`sym;,`AAPL));0b;())
+setter.tofunctional:{[query]
+    if[10h=type query; parsed:parse query; :@[parsed;2;:;raze parsed 2]];
+    query
+ };
+
 //Server types a request query needs: the hdb if it asks for before today, and the rdb if it asks for today
 setter.requestservertypes:{[query]
-    datefilter:c where setter.isdatefilter each c:raze (parse query) 2;
+    datefilter:c where setter.isdatefilter each c:(setter.tofunctional query) 2;
     dates:raze {$[enlist~first x; 1_x; x]} each last each datefilter;
     today:.eodtime.getday .z.p;
     `hdb`rdb where (today > min dates;0 < count ?[([] date:enlist today);datefilter;0b;()])
@@ -175,8 +184,8 @@ setter.requestservertypes:{[query]
 
 //A request query with its date filter dropped, returned as a functional select for the rdb
 setter.dropdatefilter:{[query]
-    parsed:parse query;
-    @[parsed;2;:;c where not setter.isdatefilter each c:raze parsed 2]
+    parsed:setter.tofunctional query;
+    @[parsed;2;:;c where not setter.isdatefilter each c:parsed 2]
  };
 
 //Checks a request query is a select that filters on date first, on a date, list of dates or date range of at most maxdatespan days.
@@ -185,18 +194,28 @@ setter.dropdatefilter:{[query]
 //  1b
 //e.g. setter.checkdates[`cache1;"select by sym from trade where sym = `AAPL"]
 //  0b
+//e.g. setter.checkdates[`cache1;(?;`trade;((within;`date;2026.10.27 2026.10.28);(in;`sym;`AAPL`GOOG));(enlist`sym)!enlist`sym;())]
+//  1b
 setter.checkdates:{[cachename;query]
+    //Request queries must be a qsql string or a functional select
+    if[not type[query] in 0 10h;
+        .lg.e[`anycache; "query for component cache ",(string cachename)," is not a qsql string or a functional select, not building"];
+        :0b
+    ];
     //Request queries must be a select, filtering on a date or a date range of at most maxdatespan days
-    if[(not query like "* where date in *") and (not query like "* where date = *") and (not query like "* where date within *");
+    datefirst:$[10h=type query;
+        any query like/:("* where date in *";"* where date = *";"* where date within *");
+        $[count c:query 2; setter.isdatefilter[first c] and (first first c) in (=;within;in); 0b]];
+    if[not datefirst;
         .lg.e[`anycache; "query for component cache ",(string cachename)," does not filter on a date first, not building"];
         :0b
     ];
-    parsed:parse query;
+    parsed:setter.tofunctional query;
     if[not ((?) ~ first parsed) and type[parsed 3] in -1 99h;
         .lg.e[`anycache; "query for component cache ",(string cachename)," is not a select, not building"];
          :0b
          ];
-    constraints:raze parsed 2;
+    constraints:parsed 2;
     constraints:constraints where (first each constraints) in (=;within;in);
     d:raze {$[enlist~first x; 1_x; x]} each last each constraints where `date~/:constraints[;1];
     dates:d where -14h=type each d;

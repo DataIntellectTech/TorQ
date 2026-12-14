@@ -212,7 +212,7 @@ Config is read when a process starts, so restart setter after a change:
 
 | Where | What is enforced |
 | --- | --- |
-| **Setter before dispatch** | Request queries must be qSQL `select` strings with date filter. The setter checks the number of dates against `maxdatespan`. |
+| **Setter before dispatch** | Request queries must be qSQL `select` strings or functional selects with date filter. The setter checks the number of dates against `maxdatespan`. |
 | **RDB or HDB before reply** | The database evaluates the query, then checks the result against `maxrows` and `maxresultmb`. |
 | **Gateway while waiting** | The gateway returns a timeout error if the queued or running call exceeds `querytimeout`. |
 | **Setter before writing** | The setter combines server results and checks the combined size against `maxresultmb`. |
@@ -252,6 +252,16 @@ q).anycache.getter.requestnewcache `cache1`cache2!{enlist[`query]!enlist x} each
 `:<cacherootdir>/myfirstcache/asynccache_2026.10.28D09:35:57.161384000/args
 ```
 
+A query can also be a functional select, the list `(?;table;where;by;columns)` with the arguments `?[t;c;b;a]` takes:
+
+```sql
+q)q1:(?;`trade;((=;`date;2026.10.28);(=;`sym;enlist`AAPL));0b;())
+q)q2:(?;`quote;((=;`date;2026.10.28);(=;`sym;enlist`AAPL));0b;())
+q).anycache.getter.requestnewcache `cache1`cache2!{enlist[`query]!enlist x} each (q1;q2)
+```
+
+Its arguments must already be evaluated, so symbol literals are enlisted. Raw `parse` output is not accepted.
+
 1. Trigger the build on setter. It builds the newest request:
 
 ```
@@ -259,7 +269,7 @@ h:hopen `:setterhost:setterport:user:password;
 (neg h)".anycache.setter.detectandwritecache[]"
 ```
 
-Request queries must be a select or exec that filters on a date with `=` or `within`, covering at most `maxdatespan` days.  
+Request queries must be a qsql string or functional select whose first where constraint is on date with `=`, `in` or `within`, covering at most `maxdatespan` days.  
 Results over `maxresultmb` or `maxrows` are stopped on the rdb or hdb, before they are sent back through the gateway. Queries longer than `querytimeout` are timed out by the gateway. Only the last `cachestokeep` builds and requests are kept.
 
 ## APIs
@@ -280,7 +290,7 @@ AIG  2026.10.28D11:31:43.521507000 33.24 34.85 41    77    A    O  GETGO
 AMD  2026.10.28D11:31:40.321631000 33.84 35.02 100   72    Z    N  GETGO
 ```
 
-`.anycache.getter.requestnewcache[args]` saves a cache request for request mode. `args` maps each component cache to a dictionary with its `query`. It returns the path of the saved args file.
+`.anycache.getter.requestnewcache[args]` saves a cache request for request mode. `args` maps each component cache to a dictionary with its `query`, a qsql string or a functional select. It returns the path of the saved args file.
 
 ```sql
 q)q1:"select from trade where date = 2026.10.28, sym=`AAPL"
@@ -389,4 +399,3 @@ Reload the config in TorQ readers and request writers as well.
 ## Future work
 
 - **Make AnyCache a KDB-X module.** Setter and getter run inside TorQ today. As a KDB-X module, AnyCache could be loaded into any KDB-X process.
-- **Accept functional selects as well as qsql.** Request queries must be qsql strings today. The main change is to make setter able to accept functional selects.

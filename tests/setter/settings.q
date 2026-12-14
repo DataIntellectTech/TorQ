@@ -97,6 +97,9 @@ stopproc:startorstopproc["stop";;processcsv];
 // Request args with the same where clause for both component caches - requests are made with .anycache.getter.requestnewcache
 .tst.where:{[filter] `cache1`cache2!{enlist[`query]!enlist x} each ("select from trade",filter;"select from quote",filter)};
 
+// Request args with the same functional where clause (a list of constraints) for both component caches
+.tst.fwhere:{[c] `cache1`cache2!{enlist[`query]!enlist (?;x;y;0b;())}[;c] each `trade`quote};
+
 // Request args for the given sym on the mock data's date
 .tst.args:{[s] .tst.where .tst.ondate[],", sym=`",s};
 

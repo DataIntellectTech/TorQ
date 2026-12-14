@@ -41,6 +41,12 @@ getter.loadcaches:{
 // q).anycache.getter.requestnewcache `cache1`cache2!{enlist[`query]!enlist x} each (q1;q2)
 // `:<cacherootdir>/myfirstcache/asynccache_2026.10.28D09:35:57.161384000/args
 // ```
+//
+// A query can also be a functional select, with its arguments already evaluated:
+//
+// ```q
+// q)q1:(?;`trade;((=;`date;2026.10.28);(=;`sym;enlist`AAPL));0b;())
+// ```
 getter.requestnewcache:{[args]
     maincache:` sv (hsym getter.cacherootdir),(getter.cachename),`$getter.asyncprocessname, "_", string .z.P;
     (` sv maincache,`args) set args

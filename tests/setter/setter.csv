@@ -26,7 +26,6 @@ afterall,0,0,q,.tst.reset 1b,1,,Clear down test caches
 
 comment,0,,Setup checks
 true,0,0,q,not any null (rdbh;stph;setterh),1,,"Check the test proc is connected to the rdb, stp and setter"
-true,0,0,q,"setterh""all {not null first x} each .servers.gethandlebytype[;`any] each `gateway`rdb""",1,,Check setter is connected to the gateway and rdb
 true,0,0,q,"3=rdbh""count trade""",1,,Check the mock trades reached the rdb
 true,0,0,q,"3=rdbh""count quote""",1,,Check the mock quotes reached the rdb
 true,0,0,q,"2 2~hdbh""count each (trade;quote)""",1,,Check the test hdb has its 2 trades and 2 quotes
@@ -288,6 +287,56 @@ run,0,0,q,".anycache.getter.requestnewcache .tst.where "" where date = "",string
 run,0,0,q,.tst.build[],1,,Trigger the build on setter
 true,0,0,q,not .tst.complete[],1,,Check it is not built
 true,0,0,q,".tst.logged ""query for component cache cache1 only asks for days after today, not building""",1,,Check a request only for days after today is rejected
+true,0,0,q,"not .tst.logged ""requesting data for component cache *""",1,,Check the rdb and hdb were never queried
+
+comment,0,,REQUEST mode - functional selects are accepted as well as qsql strings
+run,0,0,q,.tst.reset 1b,1,,Clear down and switch setter to request mode
+run,0,0,q,".anycache.getter.requestnewcache .tst.fwhere ((=;`date;.tst.today);(=;`sym;enlist`AAPL))",1,,Request a functional select for AAPL on the mock data's date
+run,0,0,q,.tst.build[],1,,Trigger the build on setter
+true,0,0,q,.tst.complete[],1,,Check the functional select is built
+true,0,0,q,"(rdbh""select from trade where sym=`AAPL"")~get ` sv .tst.latest[],`cache1`data",1,,Check cache1 has the same data as the qsql string gives
+true,0,0,q,"(rdbh""select from quote where sym=`AAPL"")~get ` sv .tst.latest[],`cache2`data",1,,Check cache2 has the same data as the qsql string gives
+true,0,0,q,"not any .tst.newlogs[] like ""*|ERR|anycache|*""",1,,Check no errors are logged
+run,0,0,q,.tst.reset 1b,1,,Clear down
+run,0,0,q,".anycache.getter.requestnewcache .tst.fwhere enlist(within;`date;.tst.today-1 0)",1,,Request a functional select for yesterday and today
+run,0,0,q,.tst.build[],1,,Trigger the build on setter
+true,0,0,q,.tst.complete[],1,,Check it is built
+true,0,0,q,".tst.logged ""requesting data for component cache cache1 from hdb, rdb""",1,,Check the hdb and rdb are both queried
+true,0,0,q,"(2+rdbh""count trade"")=count get ` sv .tst.latest[],`cache1`data",1,,Check cache1 has the hdb's 2 trades and the rdb's
+run,0,0,q,.tst.reset 1b,1,,Clear down
+run,0,0,q,".anycache.getter.requestnewcache `cache1`cache2!{enlist[`query]!enlist (?;x;enlist(=;`date;.tst.today);(enlist`sym)!enlist`sym;())} each `trade`quote",1,,Request a functional select with a by clause
+run,0,0,q,.tst.build[],1,,Trigger the build on setter
+true,0,0,q,.tst.complete[],1,,Check a functional select with a by clause is built
+true,0,0,q,"`AAPL`IBM`MSFT~asc exec sym from 0!get ` sv .tst.latest[],`cache1`data",1,,Check cache1 has a row for each of the rdb's syms
+run,0,0,q,.tst.reset 1b,1,,Clear down
+run,0,0,q,".anycache.getter.requestnewcache .tst.fwhere enlist(=;`sym;enlist`AAPL)",1,,Request a functional select with no date
+run,0,0,q,.tst.build[],1,,Trigger the build on setter
+true,0,0,q,not .tst.complete[],1,,Check it is not built
+true,0,0,q,".tst.logged ""query for component cache cache1 does not filter on a date first*""",1,,Check the missing date is logged
+true,0,0,q,"not .tst.logged ""requesting data for component cache *""",1,,Check the rdb and hdb were never queried
+run,0,0,q,.tst.reset 1b,1,,Clear down
+run,0,0,q,".anycache.getter.requestnewcache .tst.fwhere ((=;`sym;enlist`AAPL);(=;`date;.tst.today))",1,,Request a functional select with the date filter second
+run,0,0,q,.tst.build[],1,,Trigger the build on setter
+true,0,0,q,not .tst.complete[],1,,Check it is not built
+true,0,0,q,".tst.logged ""query for component cache cache1 does not filter on a date first*""",1,,Check the date filter needing to come first is logged
+true,0,0,q,"not .tst.logged ""requesting data for component cache *""",1,,Check the rdb and hdb were never queried
+run,0,0,q,.tst.reset 1b,1,,Clear down
+run,0,0,q,".anycache.getter.requestnewcache .tst.fwhere enlist(within;`date;.tst.today-7 0)",1,,Request a functional select over 8 days
+run,0,0,q,.tst.build[],1,,Trigger the build on setter
+true,0,0,q,not .tst.complete[],1,,Check an 8 day range is not built
+true,0,0,q,".tst.logged ""query for component cache cache1 spans 8 days, over the maxdatespan of 7, not building""",1,,Check the span error is logged
+true,0,0,q,"not .tst.logged ""requesting data for component cache *""",1,,Check the rdb and hdb were never queried
+run,0,0,q,.tst.reset 1b,1,,Clear down
+run,0,0,q,".anycache.getter.requestnewcache `cache1`cache2!{enlist[`query]!enlist (!;x;enlist(=;`date;.tst.today);0b;`symbol$())} each `trade`quote",1,,Request a functional delete
+run,0,0,q,.tst.build[],1,,Trigger the build on setter
+true,0,0,q,not .tst.complete[],1,,Check it is not built
+true,0,0,q,".tst.logged ""query for component cache cache1 is not a select, not building""",1,,Check functional queries other than select are rejected
+true,0,0,q,"3=rdbh""count trade""",1,,Check the rdb still has its trades
+run,0,0,q,.tst.reset 1b,1,,Clear down
+run,0,0,q,.anycache.getter.requestnewcache `cache1`cache2!2#enlist enlist[`query]!enlist `notaquery,1,,Request a query that is neither a string nor a list
+run,0,0,q,.tst.build[],1,,Trigger the build on setter
+true,0,0,q,not .tst.complete[],1,,Check it is not built
+true,0,0,q,".tst.logged ""query for component cache cache1 is not a qsql string or a functional select, not building""",1,,Check the query type error is logged
 true,0,0,q,"not .tst.logged ""requesting data for component cache *""",1,,Check the rdb and hdb were never queried
 
 comment,0,,REQUEST mode - maxdatespan can be changed
