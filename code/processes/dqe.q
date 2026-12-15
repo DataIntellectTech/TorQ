@@ -84,17 +84,19 @@ configtimer:{[]
   {.dqe.loadtimer[x]}each t
   }
 
+/- saves the pending rows of a results table: those about databases to the previous partition, the rest to the current one
+savepending:{[tabname]
+  dbprocs:exec distinct procname from raze .servers.getservers[`proctype;;()!();0b;1b]each .dqe.hdbtypes,`dqedb`dqcdb;  // Get a list of all databases.
+  tab:.Q.dd[`.dqe;tabname];
+  pending:(),.dqe.tosavedown tab;
+  isdb:(value[tab][`procs]pending) in dbprocs;
+  .dqe.savedata[.dqe.dqedbdir;.dqe.getpartition[]-1;pending where isdb;`.dqe;tabname];
+  .dqe.savedata[.dqe.dqedbdir;.dqe.getpartition[];pending where not isdb;`.dqe;tabname];
+  }
+
 writedownengine:{
   if[0=count .dqe.tosavedown`.dqe.resultstab;:()];
-  dbprocs:exec distinct procname from raze .servers.getservers[`proctype;;()!();0b;1b]each .dqe.hdbtypes,`dqedb`dqcdb;  // Get a list of all databases.
-  restemp1:select from .dqe.resultstab where procs in dbprocs;
-  restemp2:select from .dqe.resultstab where not procs in dbprocs;
-  restemp3:.dqe.resultstab;
-  .dqe.resultstab::restemp1;
-  .dqe.savedata[.dqe.dqedbdir;.dqe.getpartition[]-1;.dqe.tosavedown[`.dqe.resultstab];`.dqe;`resultstab];
-  .dqe.resultstab::restemp2;
-  .dqe.savedata[.dqe.dqedbdir;.dqe.getpartition[];.dqe.tosavedown[`.dqe.resultstab];`.dqe;`resultstab];
-  .dqe.resultstab::restemp3;
+  .dqe.savepending`resultstab;
   /- get handles for DBs that need to reload
   hdbs:distinct raze exec w from .servers.SERVERS where proctype=`dqedb;
   /- send message for DBs to reload
@@ -103,15 +105,7 @@ writedownengine:{
 
 writedownadvanced:{
   if[0=count .dqe.tosavedown`.dqe.advancedres;:()];
-  dbprocs:exec distinct procname from raze .servers.getservers[`proctype;;()!();0b;1b]each .dqe.hdbtypes,`dqedb`dqcdb;  // Get a list of all databases.
-  advtemp1:select from .dqe.advancedres where procs in dbprocs;
-  advtemp2:select from .dqe.advancedres where not procs in dbprocs;
-  advtemp3:.dqe.advancedres;
-  .dqe.advancedres::advtemp1;
-  .dqe.savedata[.dqe.dqedbdir;.dqe.getpartition[]-1;.dqe.tosavedown[`.dqe.advancedres];`.dqe;`advancedres];
-  .dqe.advancedres::advtemp2:
-  .dqe.savedata[.dqe.dqedbdir;.dqe.getpartition[];.dqe.tosavedown[`.dqe.advancedres];`.dqe;`advancedres];
-  .dqe.advancedres::advtemp3;
+  .dqe.savepending`advancedres;
   /- get handles for DBs that need to reload
   hdbs:distinct raze exec w from .servers.SERVERS where proctype=`dqedb;
   /- send message for DBs to reload
@@ -128,17 +122,8 @@ writedownadvanced:{
 /- setting up .u.end for dqe
 .u.end:{[pt]
   .lg.o[`dqe;".u.end initiated"];
-  dbprocs:exec distinct procname from raze .servers.getservers[`proctype;;()!();0b;1b]each .dqe.hdbtypes,`dqedb`dqcdb;  // Get a list of all databases.
-  restemp1:select from .dqe.resultstab where procs in dbprocs;
-  restemp2:select from .dqe.resultstab where not procs in dbprocs;
-  advtemp1:select from .dqe.advancedres where procs in dbprocs;
-  advtemp2:select from .dqe.advancedres where not procs in dbprocs;
-  .dqe.resultstab::restemp1;
-  .dqe.advancedres::advtemp1;
-  {.dqe.endofday[.dqe.dqedbdir;.dqe.getpartition[]-1;x;`.dqe;.dqe.tosavedown[` sv(`.dqe;x)]]}each`resultstab`advancedres;
-  .dqe.resultstab::restemp2;
-  .dqe.advancedres::advtemp2;
-  {.dqe.endofday[.dqe.dqedbdir;.dqe.getpartition[];x;`.dqe;.dqe.tosavedown[` sv(`.dqe;x)]]}each`resultstab`advancedres;
+  .dqe.savepending each`resultstab`advancedres;
+  .dqe.cleartables[`.dqe]each`resultstab`advancedres;
   /- get handles for DBs that need to reload
   hdbs:distinct raze exec w from .servers.SERVERS where proctype=`dqedb;
   /- check list of handles to DQEDBs is non-empty, we need at least one to
