@@ -611,7 +611,7 @@ clearwdbdata:{[]
 
 / - function to check that the tickerplant is connected and subscription has been setup
 notpconnected:{[]
-    0 = count select from .sub.SUBSCRIPTIONS where proctype in tickerplanttypes, active}
+    0 = count select from .sub.SUBSCRIPTIONS where proctype in .wdb.tickerplanttypes, active}
 
 getsortparams:{[]
     /- get the attributes csv file
