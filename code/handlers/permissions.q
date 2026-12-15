@@ -143,7 +143,7 @@ dotqf:{[u;q;b;pr]
   p[u;q;b;pr]}
 
 / flatten an arbitrary data structure, maintaining any strings
-flatten:{raze $[10h=type x;enlist enlist x;1=count x;x;.z.s'[x]]}
+flatten:{raze $[10h=type x;enlist enlist x;(1=count x) and 0h<>type x;x;.z.s'[x]]}
 
 / string non-strings, maintain strings
 str:{$[10h=type x;;string]x}'
