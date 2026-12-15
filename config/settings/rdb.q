@@ -28,6 +28,7 @@ parvaluesrc:`log    //where to source the rdb partition value, can be log (from 
 pardefault:.z.D     //if the src defined in parvaluesrc returns null, use this default date instead
 tpcheckcycles:0W    //specify the number of times the process will check for an available tickerplant
 subfiltered:0b      //allows subscription filters to be loaded and applied in the rdb
+subcsv:`:rdbsub.csv //file of subscription filters to load if subfiltered is true
 connectonstart:1b   //rdb connects to tickerplant as soon as it is started
 
 \d .proc

@@ -163,7 +163,7 @@ subscribe:{[]
 	if[count s:.sub.getsubscriptionhandles[tickerplanttypes;();()!()];;
 		.lg.o[`subscribe;"found available tickerplant, attempting to subscribe"];
 		if[subfiltered;
-			@[loadsubfilters;();{.lg.e[`rdb;"failed to load subscription filters"]}];];
+			@[loadsubfilters;();{.lg.e[`rdb;"failed to load subscription filters: ",x]}];];
 		/-set the date that was returned by the subscription code i.e. the date for the tickerplant log file
 		/-and a list of the tables that the process is now subscribing for
 		subinfo:.sub.subscribe[subscribeto;subscribesyms;schema;replaylog;first s];
@@ -186,7 +186,7 @@ setpartition:{[]
 	.lg.o[`setpartition;"rdbpartition contains - ","," sv string rdbpartition];}
 	
 loadsubfilters:{[]
-	.sub.filterparams:@[{1!("S**";enlist",")0: x};.rdb.subcsv;{.lg.e[`loadsubfilters;"Failed to load .rdb.subcsv with error: ",x]}];
+	.sub.filterparams:@[{1!("S**";enlist",")0: hsym x};.rdb.subcsv;{.lg.e[`loadsubfilters;"Failed to load .rdb.subcsv with error: ",x]}];
 	.rdb.subscribeto:raze value flip key .sub.filterparams;
 	.rdb.subscribesyms:.sub.filterparams;}
 
