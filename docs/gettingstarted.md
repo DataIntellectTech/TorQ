@@ -238,6 +238,8 @@ $ ./torq.sh stop all
 A status summary table of all the processes can be printed to screen, 
 the summary provides information on the time the process was checked, 
 process name, status and the port number and PID of that process.
+The port is read from `/proc` on Linux, so `netstat` is not needed, and from
+`lsof` elsewhere (e.g. macOS).
 ```
 $ ./torq.sh summary
     TIME     | PROCESS        | STATUS | PORT   | PID

@@ -53,6 +53,20 @@ parameter() {
   fi
  }
 
+# the TCP ports process $1 listens on: on Linux, its sockets' among the listening sockets (state 0A) in /proc/net/tcp
+# and tcp6, which needs no tools; elsewhere (macOS), from lsof
+listenports() {
+  if [[ -d /proc/$1/fd ]]; then
+    local sockets hex
+    sockets=$(ls -l /proc/$1/fd 2>/dev/null | awk -F'[][]' '/socket:/{printf " %s", $2}')
+    for hex in $(awk -v s="$sockets " '$4=="0A" && index(s, " "$10" "){split($2,a,":"); print a[2]}' /proc/net/tcp /proc/net/tcp6 2>/dev/null); do
+      echo $((16#$hex))
+    done | sort -u
+  else
+    lsof -nP -a -p "$1" -iTCP -sTCP:LISTEN 2>/dev/null | awk 'NR>1{n=split($9,a,":"); print a[n]}' | sort -u
+  fi
+ }
+
 findproc() {
   procno=$(awk '/,'$1',/{print NR}' "$CSVPATH")                                                     # get line number for file
   pgrep -f "\-stackid ${KDBBASEPORT} \-proctype $(getfield "$procno" proctype) \-procname $1 "      # get pid of process
@@ -132,7 +146,7 @@ summary() {
         printf "%s | %s | down |" "$(date '+%H:%M:%S')" "$1"                                        # summary table row for down process
     else
         pid=$((findproc "$1")|awk 'END{print}')
-        port=$(echo $(netstat -nlp 2>/dev/null | grep " $pid/" | awk '{ print $4 }' | awk -F: '{ print $2 }'))  # get port process is running on
+        port=$(echo $(listenports "$pid"))                                                          # get port process is running on
         printf "%s | %s | up | %s | %s" "$(date '+%H:%M:%S')" "$1" "$pid" "$port"                   # summary table row for running process
     fi
   fi
@@ -161,7 +175,7 @@ stop() {
       port=$(($(eval echo \$$port)))
     fi
     # lsof only lists the sockets of processes it is allowed to inspect: where it finds none, use the process's own arguments
-    pid=`lsof -i :$port -sTCP:LISTEN | awk '{if(NR>1)print $2}'`
+    pid=`lsof -i :$port -sTCP:LISTEN 2>/dev/null | awk '{if(NR>1)print $2}'`
     eval "$cmd ${pid:-$(findproc "$1")}"
   fi
  }
