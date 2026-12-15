@@ -61,8 +61,8 @@ qpostback:{[proc;query;params;querytype;result]
 runquery:{[query;params;querytype;rs]
   temp:(`,(value value query)[1])!(::), params;
   .lg.o[`runquery;"Starting query run for ",string query];
-  if[1<count rs;.lg.e[`runquery"error: can only send query to one remote service, trying to send to ",string count rs];:()];
-  if[not rs in exec procname from .servers.SERVERS;.lg.e[`runquery;"error: remote service must be a proctype";:()]];
+  if[1<count rs;.lg.e[`runquery;"error: can only send query to one remote service, trying to send to ",string count rs];:()];
+  if[not all rs in exec procname from .servers.SERVERS;.lg.e[`runquery;"error: remote service must be a procname"];:()];
 
   h:.dqe.gethandles[(),rs];
   .async.postback[h`w;((value query),params);.dqe.qpostback[h`procname;query;temp;querytype]];
