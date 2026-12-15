@@ -1,0 +1,10 @@
+action,ms,bytes,lang,code,repeat,minver,comment
+before,0,0,q,tsttab:([]time:`timestamp$();sym:`symbol$();val:`long$()),1,,table channel
+before,0,0,q,tstfn:{0!select n:count i by sym from tsttab},1,,function channel (like monitor lmchart)
+before,0,0,q,.html.init`tsttab`tstfn,1,,register both as pub/sub channels
+true,0,0,q,98h=type last .html.sub[`tsttab;`],1,,subscribing to a table still returns an empty copy
+true,0,0,q,`sym`time`val~asc cols last .html.sub[`tsttab;`],1,,empty copy has the table's columns
+true,0,0,q,()~last .html.sub[`tstfn;`],1,,subscribing to a function channel does not error (#700)
+run,0,0,q,.html.wssub each `tsttab`tstfn,1,,websocket subscribe to both like monitor start does
+true,0,0,q,all {1=count .html.w[x]} each `tsttab`tstfn,1,,each channel has exactly one subscriber
+true,0,0,q,all {.z.w in .html.w[x;;0]} each `tsttab`tstfn,1,,this handle is registered on both channels
