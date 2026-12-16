@@ -379,7 +379,7 @@ asyncexecjpts:{[query;servertype;joinfunction;postback;timeout;sync]
   :();
   ];
  if[.gw.permissioned;
-  if[not .pm.allowed[.z.u;query];
+  if[not @[{.pm.allowed[x;.pm.parsequery y]}[.z.u];query;0b];
    @[neg .z.w;.gw.formatresponse[0b;sync;"User is not permissioned to run this query from the gateway"];()];
    :();
    ];
@@ -428,7 +428,7 @@ syncexecjpre36:{[query;servertype;joinfunction]
  if[not[.gw.synccallsallowed];.gw.formatresponse[0b;1b;"synchronous calls are not allowed"]];
  // check if the gateway allows the query to be called
  if[.gw.permissioned;
-   if[not .pm.allowed [.z.u;query];
+   if[not @[{.pm.allowed[x;.pm.parsequery y]}[.z.u];query;0b];
      .gw.formatresponse[0b;1b;"User is not permissioned to run this query from the gateway"];
     ];
   ];
